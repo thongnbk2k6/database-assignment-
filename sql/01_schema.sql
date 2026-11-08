@@ -131,9 +131,11 @@ CREATE TABLE SCREENING_ROOM (
     MaRap           INT            NOT NULL,
     SoPhong         INT            NOT NULL,
     LoaiPhong       VARCHAR(10)    NOT NULL DEFAULT 'THUONG',
+    SucChua         INT            NOT NULL DEFAULT 0,
     PRIMARY KEY (MaRap, SoPhong),
     CONSTRAINT fk_room_cinema FOREIGN KEY (MaRap) REFERENCES CINEMA(MaRap) ON DELETE CASCADE,
-    CONSTRAINT chk_room_loai  CHECK (LoaiPhong IN ('THUONG','IMAX','4DX'))
+    CONSTRAINT chk_room_loai  CHECK (LoaiPhong IN ('THUONG','IMAX','4DX')),
+    CONSTRAINT chk_room_succhua CHECK (SucChua >= 0)
 );
 
 CREATE TABLE SEAT_TYPE (
