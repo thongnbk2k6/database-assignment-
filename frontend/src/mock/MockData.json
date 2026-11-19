@@ -1,0 +1,1068 @@
+{
+ "genres": [
+  {
+   "MaTheLoai": 8,
+   "TenTheLoai": "Hài"
+  },
+  {
+   "MaTheLoai": 1,
+   "TenTheLoai": "Hành động"
+  },
+  {
+   "MaTheLoai": 4,
+   "TenTheLoai": "Hoạt hình"
+  },
+  {
+   "MaTheLoai": 7,
+   "TenTheLoai": "Hồi hộp"
+  },
+  {
+   "MaTheLoai": 2,
+   "TenTheLoai": "Khoa học viễn tưởng"
+  },
+  {
+   "MaTheLoai": 6,
+   "TenTheLoai": "Phiêu lưu"
+  },
+  {
+   "MaTheLoai": 3,
+   "TenTheLoai": "Tâm lý"
+  },
+  {
+   "MaTheLoai": 5,
+   "TenTheLoai": "Tình cảm"
+  }
+ ],
+ "cinemas": [
+  {
+   "MaRap": 1,
+   "Ten": "CGV Vincom Đồng Khởi"
+  },
+  {
+   "MaRap": 2,
+   "Ten": "CGV Aeon Tân Phú"
+  },
+  {
+   "MaRap": 3,
+   "Ten": "CGV Vincom Bà Triệu"
+  }
+ ],
+ "movies": [
+  {
+   "MaPhim": 1,
+   "TenPhim": "Inception",
+   "ThoiLuong": 148,
+   "NgayKhoiChieu": "2026-10-24",
+   "NgonNgu": "Tiếng Anh",
+   "NoiDungTomTat": "Một kẻ trộm chuyên xâm nhập giấc mơ nhận nhiệm vụ cấy một ý tưởng vào tiềm thức mục tiêu.",
+   "Trailer": "https://example.com/trailer/inception",
+   "Poster": "https://example.com/poster/inception.jpg",
+   "GioiHanDoTuoi": "T13",
+   "TrangThaiChieu": "DANG_CHIEU",
+   "DaoDien": "Christopher Nolan",
+   "DsTheLoai": [
+    1,
+    2,
+    7
+   ],
+   "DsDienVien": [
+    "Elliot Page",
+    "Joseph Gordon-Levitt",
+    "Leonardo DiCaprio"
+   ]
+  },
+  {
+   "MaPhim": 2,
+   "TenPhim": "Interstellar",
+   "ThoiLuong": 169,
+   "NgayKhoiChieu": "2026-10-17",
+   "NgonNgu": "Tiếng Anh",
+   "NoiDungTomTat": "Một nhóm phi hành gia du hành qua hố đen để tìm hành tinh mới cho nhân loại.",
+   "Trailer": "https://example.com/trailer/interstellar",
+   "Poster": "https://example.com/poster/interstellar.jpg",
+   "GioiHanDoTuoi": "T13",
+   "TrangThaiChieu": "DANG_CHIEU",
+   "DaoDien": "Christopher Nolan",
+   "DsTheLoai": [
+    2,
+    3,
+    6
+   ],
+   "DsDienVien": [
+    "Anne Hathaway",
+    "Jessica Chastain",
+    "Matthew McConaughey"
+   ]
+  },
+  {
+   "MaPhim": 3,
+   "TenPhim": "Parasite",
+   "ThoiLuong": 132,
+   "NgayKhoiChieu": "2026-10-10",
+   "NgonNgu": "Tiếng Hàn",
+   "NoiDungTomTat": "Một gia đình nghèo lần lượt len lỏi vào làm việc cho một gia đình giàu có.",
+   "Trailer": "https://example.com/trailer/parasite",
+   "Poster": "https://example.com/poster/parasite.jpg",
+   "GioiHanDoTuoi": "T16",
+   "TrangThaiChieu": "DANG_CHIEU",
+   "DaoDien": "Bong Joon-ho",
+   "DsTheLoai": [
+    3,
+    7,
+    8
+   ],
+   "DsDienVien": [
+    "Choi Woo-shik",
+    "Park So-dam",
+    "Song Kang-ho"
+   ]
+  },
+  {
+   "MaPhim": 4,
+   "TenPhim": "Spirited Away",
+   "ThoiLuong": 125,
+   "NgayKhoiChieu": "2026-10-31",
+   "NgonNgu": "Tiếng Nhật",
+   "NoiDungTomTat": "Cô bé Chihiro lạc vào thế giới thần linh và phải tìm cách cứu cha mẹ.",
+   "Trailer": "https://example.com/trailer/spirited",
+   "Poster": "https://example.com/poster/spirited.jpg",
+   "GioiHanDoTuoi": "P",
+   "TrangThaiChieu": "DANG_CHIEU",
+   "DaoDien": "Hayao Miyazaki",
+   "DsTheLoai": [
+    4,
+    6
+   ],
+   "DsDienVien": [
+    "Miyu Irino",
+    "Rumi Hiiragi"
+   ]
+  },
+  {
+   "MaPhim": 5,
+   "TenPhim": "Mắt Biếc",
+   "ThoiLuong": 117,
+   "NgayKhoiChieu": "2026-10-31",
+   "NgonNgu": "Tiếng Việt",
+   "NoiDungTomTat": "Câu chuyện tình đơn phương của Ngạn dành cho Hà Lan từ làng Đo Đo đến thành phố.",
+   "Trailer": "https://example.com/trailer/matbiec",
+   "Poster": "https://example.com/poster/matbiec.jpg",
+   "GioiHanDoTuoi": "T13",
+   "TrangThaiChieu": "DANG_CHIEU",
+   "DaoDien": "Victor Vũ",
+   "DsTheLoai": [
+    3,
+    5
+   ],
+   "DsDienVien": [
+    "Trần Nghĩa",
+    "Trúc Anh"
+   ]
+  },
+  {
+   "MaPhim": 6,
+   "TenPhim": "Dune: Part Two",
+   "ThoiLuong": 166,
+   "NgayKhoiChieu": "2026-10-24",
+   "NgonNgu": "Tiếng Anh",
+   "NoiDungTomTat": "Paul Atreides liên minh với người Fremen để trả thù những kẻ đã hủy diệt gia tộc mình.",
+   "Trailer": "https://example.com/trailer/dune2",
+   "Poster": "https://example.com/poster/dune2.jpg",
+   "GioiHanDoTuoi": "T13",
+   "TrangThaiChieu": "DANG_CHIEU",
+   "DaoDien": "Denis Villeneuve",
+   "DsTheLoai": [
+    1,
+    2,
+    6
+   ],
+   "DsDienVien": [
+    "Rebecca Ferguson",
+    "Timothée Chalamet",
+    "Zendaya"
+   ]
+  },
+  {
+   "MaPhim": 7,
+   "TenPhim": "Avatar: The Way of Water",
+   "ThoiLuong": 192,
+   "NgayKhoiChieu": "2026-11-01",
+   "NgonNgu": "Tiếng Anh",
+   "NoiDungTomTat": "Gia đình Jake Sully rời rừng đến vùng biển của tộc Metkayina để lánh nạn.",
+   "Trailer": "https://example.com/trailer/avatar2",
+   "Poster": "https://example.com/poster/avatar2.jpg",
+   "GioiHanDoTuoi": "T13",
+   "TrangThaiChieu": "DANG_CHIEU",
+   "DaoDien": "James Cameron",
+   "DsTheLoai": [
+    1,
+    2,
+    6
+   ],
+   "DsDienVien": [
+    "Sam Worthington",
+    "Sigourney Weaver",
+    "Zoe Saldaña"
+   ]
+  },
+  {
+   "MaPhim": 8,
+   "TenPhim": "Hành Tinh Cát Đỏ",
+   "ThoiLuong": 110,
+   "NgayKhoiChieu": "2026-12-18",
+   "NgonNgu": "Tiếng Việt",
+   "NoiDungTomTat": "Phim mẫu (sắp chiếu) dùng để demo chức năng thêm/sửa/xóa phim.",
+   "Trailer": null,
+   "Poster": null,
+   "GioiHanDoTuoi": "K",
+   "TrangThaiChieu": "SAP_CHIEU",
+   "DaoDien": "Đạo diễn Demo",
+   "DsTheLoai": [
+    2,
+    8
+   ],
+   "DsDienVien": [
+    "Diễn viên Demo A",
+    "Diễn viên Demo B"
+   ]
+  }
+ ],
+ "reviewMovieIds": [
+  2,
+  3,
+  6
+ ],
+ "showtimes": [
+  {
+   "MaSuatChieu": 1,
+   "GioBatDau": "2026-11-01 19:00:00",
+   "DinhDangChieu": "IMAX",
+   "TrangThai": "DA_CHIEU",
+   "MaPhim": 2,
+   "MaRap": 1,
+   "SoPhong": 2,
+   "TenRap": "CGV Vincom Đồng Khởi",
+   "LoaiPhong": "IMAX",
+   "SucChua": 24,
+   "SoGheTrong": 21,
+   "SoGheDangGiu": 0,
+   "SoGheDaBan": 3
+  },
+  {
+   "MaSuatChieu": 2,
+   "GioBatDau": "2026-11-02 18:00:00",
+   "DinhDangChieu": "2D",
+   "TrangThai": "DA_CHIEU",
+   "MaPhim": 3,
+   "MaRap": 1,
+   "SoPhong": 1,
+   "TenRap": "CGV Vincom Đồng Khởi",
+   "LoaiPhong": "THUONG",
+   "SucChua": 24,
+   "SoGheTrong": 21,
+   "SoGheDangGiu": 0,
+   "SoGheDaBan": 3
+  },
+  {
+   "MaSuatChieu": 3,
+   "GioBatDau": "2026-11-03 20:00:00",
+   "DinhDangChieu": "4DX",
+   "TrangThai": "DA_CHIEU",
+   "MaPhim": 6,
+   "MaRap": 2,
+   "SoPhong": 2,
+   "TenRap": "CGV Aeon Tân Phú",
+   "LoaiPhong": "4DX",
+   "SucChua": 24,
+   "SoGheTrong": 22,
+   "SoGheDangGiu": 0,
+   "SoGheDaBan": 2
+  },
+  {
+   "MaSuatChieu": 4,
+   "GioBatDau": "2026-11-07 09:30:00",
+   "DinhDangChieu": "2D",
+   "TrangThai": "MO_BAN",
+   "MaPhim": 4,
+   "MaRap": 1,
+   "SoPhong": 1,
+   "TenRap": "CGV Vincom Đồng Khởi",
+   "LoaiPhong": "THUONG",
+   "SucChua": 24,
+   "SoGheTrong": 22,
+   "SoGheDangGiu": 0,
+   "SoGheDaBan": 2
+  },
+  {
+   "MaSuatChieu": 5,
+   "GioBatDau": "2026-11-07 12:30:00",
+   "DinhDangChieu": "2D",
+   "TrangThai": "MO_BAN",
+   "MaPhim": 5,
+   "MaRap": 1,
+   "SoPhong": 1,
+   "TenRap": "CGV Vincom Đồng Khởi",
+   "LoaiPhong": "THUONG",
+   "SucChua": 24,
+   "SoGheTrong": 24,
+   "SoGheDangGiu": 0,
+   "SoGheDaBan": 0
+  },
+  {
+   "MaSuatChieu": 6,
+   "GioBatDau": "2026-11-07 19:00:00",
+   "DinhDangChieu": "IMAX",
+   "TrangThai": "MO_BAN",
+   "MaPhim": 6,
+   "MaRap": 1,
+   "SoPhong": 2,
+   "TenRap": "CGV Vincom Đồng Khởi",
+   "LoaiPhong": "IMAX",
+   "SucChua": 24,
+   "SoGheTrong": 22,
+   "SoGheDangGiu": 2,
+   "SoGheDaBan": 0
+  },
+  {
+   "MaSuatChieu": 7,
+   "GioBatDau": "2026-11-08 18:30:00",
+   "DinhDangChieu": "3D",
+   "TrangThai": "MO_BAN",
+   "MaPhim": 7,
+   "MaRap": 2,
+   "SoPhong": 1,
+   "TenRap": "CGV Aeon Tân Phú",
+   "LoaiPhong": "THUONG",
+   "SucChua": 24,
+   "SoGheTrong": 23,
+   "SoGheDangGiu": 0,
+   "SoGheDaBan": 1
+  },
+  {
+   "MaSuatChieu": 8,
+   "GioBatDau": "2026-11-08 20:00:00",
+   "DinhDangChieu": "2D",
+   "TrangThai": "MO_BAN",
+   "MaPhim": 1,
+   "MaRap": 3,
+   "SoPhong": 1,
+   "TenRap": "CGV Vincom Bà Triệu",
+   "LoaiPhong": "THUONG",
+   "SucChua": 24,
+   "SoGheTrong": 22,
+   "SoGheDangGiu": 0,
+   "SoGheDaBan": 2
+  },
+  {
+   "MaSuatChieu": 9,
+   "GioBatDau": "2026-11-09 19:00:00",
+   "DinhDangChieu": "2D",
+   "TrangThai": "HUY",
+   "MaPhim": 3,
+   "MaRap": 2,
+   "SoPhong": 1,
+   "TenRap": "CGV Aeon Tân Phú",
+   "LoaiPhong": "THUONG",
+   "SucChua": 24,
+   "SoGheTrong": 24,
+   "SoGheDangGiu": 0,
+   "SoGheDaBan": 0
+  }
+ ],
+ "seatTypes": [
+  {
+   "MaLoaiGhe": 1,
+   "TenLoaiGhe": "Thường"
+  },
+  {
+   "MaLoaiGhe": 2,
+   "TenLoaiGhe": "VIP"
+  },
+  {
+   "MaLoaiGhe": 3,
+   "TenLoaiGhe": "Đôi"
+  }
+ ],
+ "ticketTypes": [
+  {
+   "MaLoaiVe": 1,
+   "TenLoaiVe": "Người lớn"
+  },
+  {
+   "MaLoaiVe": 2,
+   "TenLoaiVe": "Học sinh - Sinh viên"
+  },
+  {
+   "MaLoaiVe": 3,
+   "TenLoaiVe": "Trẻ em"
+  }
+ ],
+ "prices": {
+  "1": [
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 180000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 200000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   }
+  ],
+  "2": [
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 95000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": 75000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 110000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 220000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   }
+  ],
+  "3": [
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 190000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 210000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   }
+  ],
+  "4": [
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 70000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": 55000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   }
+  ],
+  "5": [
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 80000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   }
+  ],
+  "6": [
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 180000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 200000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   }
+  ],
+  "7": [
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 120000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   }
+  ],
+  "8": [
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 95000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": 75000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 110000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 220000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   }
+  ],
+  "9": [
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 95000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": 75000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 1,
+    "TenLoaiGhe": "Thường",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 110000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 2,
+    "TenLoaiGhe": "VIP",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 1,
+    "TenLoaiVe": "Người lớn",
+    "Gia": 220000,
+    "Loi": null
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 2,
+    "TenLoaiVe": "Học sinh - Sinh viên",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   },
+   {
+    "MaLoaiGhe": 3,
+    "TenLoaiGhe": "Đôi",
+    "MaLoaiVe": 3,
+    "TenLoaiVe": "Trẻ em",
+    "Gia": null,
+    "Loi": "Khong co quy tac gia phu hop"
+   }
+  ]
+ }
+}

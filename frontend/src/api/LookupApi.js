@@ -1,0 +1,10 @@
+import HttpClient from './HttpClient.js';
+
+export const LookupApi = {
+  getGenres() {
+    return HttpClient.get('/genres');
+  },
+  getCinemas() {
+    return HttpClient.get('/cinemas');
+  }
+};
