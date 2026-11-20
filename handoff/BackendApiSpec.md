@@ -103,3 +103,62 @@ File SQL gợi ý đã được chuẩn bị sẵn và kiểm tra tương thích
    - Thêm, sửa, xóa phim tại màn hình Quản lý phim.
    - Chọn rạp và ngày tại màn hình Tìm kiếm suất chiếu, click vào giờ chiếu để mở bảng giá vé.
    - Lọc theo tháng và phim tại màn hình Thống kê tỷ lệ lấp đầy ghế.
+
+---
+
+## 7. Danh sách Task cần làm cho Backend (Checklist bàn giao)
+
+Dưới đây là lộ trình các đầu việc cụ thể để bạn phụ trách Backend (Thông) dễ dàng theo dõi, kiểm thử và tùy biến theo tiến độ cá nhân:
+
+### Giai đoạn 1: Chuẩn bị CSDL & Môi trường
+- [ ] **Task 1.1 — Khởi động MySQL**:
+  - Chạy `docker compose up -d` để khởi động container `cgv_mysql`.
+  - Kiểm tra kết nối cổng `3306` (user: `root`, pass: `root`, database: `cgv_db`).
+- [ ] **Task 1.2 — Nạp toàn bộ Procedures, Triggers, Functions**:
+  - Toàn bộ 9 file SQL đã có sẵn trong thư mục `sql/` từ `01` đến `09`.
+  - Cách nhanh nhất: Mở PowerShell tại thư mục `backend/` và chạy:
+    ```powershell
+    powershell -File scripts/InstallProcedures.ps1
+    ```
+  - Hoặc mở MySQL Workbench chạy lần lượt các file từ `sql/03_...` đến `sql/09_...`.
+- [ ] **Task 1.3 — Kiểm tra danh mục đối tượng trong CSDL**:
+  - Đảm bảo đã có đầy đủ: `sp_ThemPhim`, `sp_SuaPhim`, `sp_XoaPhim`, `sp_SearchMovies`, `sp_ThongKeLapDayGhe`, `fn_GiaVeApDung`, `fn_AvailablePoints`.
+
+### Giai đoạn 2: Cài đặt và Chạy thử Backend
+- [ ] **Task 2.1 — Cấu hình biến môi trường**:
+  - Tại thư mục `backend/`, copy file `.env.example` thành file `.env`.
+  - Đảm bảo các thông số kết nối đúng với CSDL máy bạn (`DB_PORT=3306`, `PORT=4000`).
+- [ ] **Task 2.2 — Cài đặt thư viện & khởi chạy**:
+  - Chạy `npm install` (nếu chưa cài node_modules).
+  - Chạy `npm run dev` để khởi động server chế độ tự reload.
+- [ ] **Task 2.3 — Test Health Check**:
+  - Mở trình duyệt vào `http://localhost:4000/api/health`.
+  - Kết quả mong đợi: `{ "status": "UP", "db": "cgv_db", "version": "8.0.x" }`.
+
+### Giai đoạn 3: Kiểm thử các nhóm API chức năng
+- [ ] **Task 3.1 — Kiểm thử Nhóm Phim (Màn hình 1 - Quản lý phim)**:
+  - `GET /api/movies`: Trả về danh sách phim từ `sp_SearchMovies`.
+  - `POST /api/movies`: Gọi `sp_ThemPhim`, trả về `{ MaPhim: ... }`.
+  - `PUT /api/movies/:id`: Gọi `sp_SuaPhim`, cập nhật thông tin phim thành công.
+  - `DELETE /api/movies/:id`: Gọi `sp_XoaPhim`.
+  - *Kiểm tra bắt lỗi*: Nhập dữ liệu sai (vd thời lượng = -5, hoặc xóa phim đang có suất chiếu) ➔ Server phải trả về HTTP `400` kèm message tiếng Việt nguyên văn từ `SIGNAL 45000`.
+- [ ] **Task 3.2 — Kiểm thử Nhóm Suất chiếu & Bảng giá vé (Màn hình 2)**:
+  - `GET /api/showtimes?cinemaId=1&date=2026-11-07`: Trả về danh sách suất chiếu mở bán.
+  - `GET /api/showtimes/4/detail`: Trả về chi tiết suất chiếu, đếm số ghế trống/giữ/bán, và mảng `BangGia` ma trận 3x3 tính từ `fn_GiaVeApDung`.
+- [ ] **Task 3.3 — Hoàn thiện & Tùy biến Thủ tục Thống kê (Nhiệm vụ 2.3 của Thông)**:
+  - `GET /api/statistics/occupancy?month=11&year=2026`: Gọi `sp_ThongKeLapDayGhe` trả về bảng danh sách suất kèm tỷ lệ lấp đầy.
+  - *Tùy chỉnh*: File SQL gợi ý nằm tại `sql/08_procedure_occupancy_stats.sql`. Thông có thể giữ nguyên dùng luôn hoặc chỉnh sửa theo ý mình, backend đã map sẵn đầy đủ các tham số.
+
+### Giai đoạn 4: Tích hợp với Frontend (E2E Integration)
+- [ ] **Task 4.1 — Chuyển Frontend sang dùng Backend thật**:
+  - Mở file `frontend/.env` (hoặc tạo mới), đặt:
+    ```env
+    VITE_USE_MOCK=false
+    ```
+- [ ] **Task 4.2 — Kiểm tra end-to-end trên giao diện**:
+  - Mở terminal chạy backend: `cd backend && npm run dev`.
+  - Mở terminal chạy frontend: `cd frontend && npm run dev` (mở trình duyệt `http://localhost:5173`).
+  - Thử thêm một phim mới từ form ➔ kiểm tra xem dữ liệu có lưu thật vào MySQL không.
+  - Thử click xem chi tiết suất chiếu, tra bảng giá vé và lọc thống kê lấp đầy ghế.
+- [ ] **Task 4.3 — Bàn giao cho Triệu Phú chạy kiểm thử tổng hợp**:
+  - Thông báo hoàn tất cho nhóm để Triệu Phú thực hiện Task 4 (Integrate & test đầu cuối theo phân công BTL2).
