@@ -1,5 +1,6 @@
 # CGV Booking DB (MySQL 8)
 
+Hệ thống cơ sở dữ liệu và ứng dụng quản trị rạp chiếu phim CGV (BTL môn Hệ Cơ Sở Dữ Liệu).  
 Phần giá vé (2.2.1, 2.4): [cài đặt, kiểm thử và giải thích](docs/price_rule.md).
 
 ```
@@ -15,21 +16,77 @@ sql/09_function_available_points.sql function tính điểm khả dụng thành 
 docker-compose.yml                 MySQL 8.0, tự chạy các file SQL trên khi khởi tạo volume mới
 ```
 
-## Chạy bằng Docker (khuyên dùng)
+---
+
+## 1. Hướng dẫn chạy Database
+
+### Chạy bằng Docker (Khuyên dùng)
+```bash
+docker compose up -d          # lần đầu: tạo DB + nạp toàn bộ 9 file SQL (~30s)
+docker compose down -v        # xóa sạch database và volume để nạp lại từ đầu
+```
+*Kết nối (MySQL Workbench / DBeaver / VS Code)*: `localhost:3306`, user `root`, pass `root`, database `cgv_db`.
+
+### Không dùng Docker
+Mở MySQL Workbench và chạy lần lượt các file trong thư mục `sql/` từ `01_schema.sql`, `02_seed.sql` đến `09_function_available_points.sql`.  
+*Yêu cầu*: MySQL phiên bản **8.0.16+** (để ràng buộc `CHECK` có hiệu lực).
+
+---
+
+## 2. Hướng dẫn chạy Backend (Node.js + Express)
+
+Backend lắng nghe tại cổng **`4000`**, cung cấp 11 REST API kết nối trực tiếp đến MySQL `cgv_db`.
 
 ```bash
-docker compose up -d          # lần đầu: tạo DB + nạp data (~30s)
-docker compose down -v        # xóa sạch, lần up sau sẽ nạp lại từ đầu
+cd backend
+npm install
 ```
 
-Kết nối (MySQL Workbench / DBeaver / VS Code): `localhost:3306`, user `root`, pass `root`, database `cgv_db`.
+Tạo file `backend/.env` (sao chép từ `backend/.env.example`):
+```env
+PORT=4000
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=root
+DB_NAME=cgv_db
+```
 
-## Không dùng Docker
+*(Tùy chọn)* Nạp nhanh toàn bộ 7 file Procedure/Trigger/Function vào MySQL container:
+```powershell
+powershell -File scripts/InstallProcedures.ps1
+```
 
-Mở MySQL Workbench → chạy lần lượt `01_schema.sql` rồi `02_seed.sql` và các file `03` đến `09`.  
-Cần MySQL **8.0.16+** (để CHECK có hiệu lực).
+Khởi chạy server backend:
+```bash
+npm run dev
+```
+*Kiểm tra kết nối*: Mở `http://localhost:4000/api/health` ➔ Trả về `{ "status": "UP", "db": "cgv_db", "version": "8.0.x" }`.
 
-## Khác với lược đồ trong report
+---
+
+## 3. Hướng dẫn chạy Frontend (React + Vite)
+
+Frontend là ứng dụng **Cinema Admin** quản trị phim, tra cứu suất chiếu/giá vé và xem thống kê lấp đầy ghế.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Trình duyệt tự động mở tại `http://localhost:5173`.
+
+### Chế độ dữ liệu của Frontend (`frontend/.env`):
+- **Chế độ Mock (Mặc định)**: Không cần bật backend hay MySQL. Frontend tự giả lập dữ liệu và luật kiểm tra giống hệt SQL.
+- **Chế độ gọi Backend thật**: Đặt biến môi trường trong `frontend/.env`:
+  ```env
+  VITE_USE_MOCK=false
+  ```
+  Vite sẽ tự động proxy các request `/api` sang `http://localhost:4000`.
+
+---
+
+## 4. Khác với lược đồ trong report
 
 | Bảng | Thay đổi | Lý do |
 |---|---|---|
@@ -43,7 +100,9 @@ Cần MySQL **8.0.16+** (để CHECK có hiệu lực).
 
 Các ràng buộc cần trigger/procedure (RB1, RB2, RB3, RB5–7, RB10, RB12, RB15 chồng lấn, chu trình giám sát, disjoint của USER_ACCOUNT) để cho phần 2.
 
-## Mock data tóm tắt
+---
+
+## 5. Mock data tóm tắt
 
 - Tài khoản 1–2 admin, 3–10 staff, 11–20 customer; mật khẩu mẫu `123456` (lưu SHA-256).
 - 3 rạp, 5 phòng (có IMAX, 4DX), mỗi phòng 24 ghế (A,B thường · C VIP · D đôi).
@@ -53,7 +112,6 @@ Các ràng buộc cần trigger/procedure (RB1, RB2, RB3, RB5–7, RB10, RB12, R
 
 ---
 
-## Ứng dụng Quản trị & Tra cứu (Cinema Admin)
-- **Frontend**: thư mục `frontend/` (React 18 + Vite + Ant Design 5).
-- **Backend**: thư mục `backend/` (Node.js + Express + mysql2).
-- **Tài liệu Handoff & Đặc tả API**: thư mục `handoff/` (xem `handoff/BackendApiSpec.md`).
+## 6. Tài liệu Handoff & Đặc tả API
+- Xem chi tiết danh sách 11 API endpoints, cấu trúc request/response JSON và checklist task bàn giao tại: [`handoff/BackendApiSpec.md`](handoff/BackendApiSpec.md).
+- Gợi ý thủ tục thống kê lấp đầy ghế: [`handoff/Goi Y SQL/ProcThongKeLapDayGhe.sql`](handoff/Goi%20Y%20SQL/ProcThongKeLapDayGhe.sql).
