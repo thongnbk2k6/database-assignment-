@@ -13,76 +13,126 @@ sql/06_function_ticket_price.sql   function lấy giá vé áp dụng (2.4)
 sql/07_procedure_search_movies.sql procedure tìm kiếm phim & suất chiếu (2.3)
 sql/08_procedure_occupancy_stats.sql procedure thống kê tỷ lệ lấp đầy ghế (2.3)
 sql/09_function_available_points.sql function tính điểm khả dụng thành viên (2.4)
+backend/                           REST API (Node.js + Express + mysql2), cổng 4000
+frontend/                          Cinema Admin (React + Vite + antd), cổng 5173
+scripts/                           script cài đặt, nạp database (chạy qua npm ở thư mục gốc)
+tests/                             kiểm thử SQL
+docs/                              tài liệu (giá vé, đặc tả API)
 docker-compose.yml                 MySQL 8.0, tự chạy các file SQL trên khi khởi tạo volume mới
 ```
 
 ---
 
-## 1. Hướng dẫn chạy Database
+## 1. Cài đặt và chạy nhanh
 
-### Chạy bằng Docker (Khuyên dùng)
+Yêu cầu: **Node.js 20+** và **MySQL 8.0.16+**. MySQL có thể cài trên máy hoặc chạy bằng Docker. **Lần đầu, chuẩn bị MySQL theo hệ điều hành của bạn ở [mục 2](#2-chuẩn-bị-theo-hệ-điều-hành)**.
+
+Mọi lệnh dưới đây chạy ở **thư mục gốc** của repo, không cần `cd` vào `backend/` hay `frontend/`. Lệnh giống nhau trên Windows (PowerShell/CMD), Linux, macOS và WSL.
+
 ```bash
-docker compose up -d          # lần đầu: tạo DB + nạp toàn bộ 9 file SQL (~30s)
-docker compose down -v        # xóa sạch database và volume để nạp lại từ đầu
+npm run setup   # cài thư viện cho gốc + backend + frontend, tạo backend/.env, nạp database
+npm run dev     # chạy backend (http://localhost:4000) và frontend (http://localhost:5173) cùng lúc
 ```
-*Kết nối (MySQL Workbench / DBeaver / VS Code)*: `localhost:3306`, user `root`, pass `root`, database `cgv_db`.
 
-### Không dùng Docker
-Mở MySQL Workbench và chạy lần lượt các file trong thư mục `sql/` từ `01_schema.sql`, `02_seed.sql` đến `09_function_available_points.sql`.  
-*Yêu cầu*: MySQL phiên bản **8.0.16+** (để ràng buộc `CHECK` có hiệu lực).
+`npm run setup` sẽ:
+1. Chạy `npm install` ở gốc. Bước `postinstall` tự cài tiếp `backend/` và `frontend/`.
+2. Tạo `backend/.env` từ `backend/.env.example` nếu chưa có (mặc định user `root`, pass `root`, khớp với Docker). **Nếu dùng MySQL cài trên máy với mật khẩu khác thì sửa `DB_PASSWORD` trong file này**, rồi chạy `npm run db:reset`.
+3. Nếu MySQL chưa chạy mà máy có Docker thì tự `docker compose up -d`.
+4. Tạo lại database `cgv_db` từ toàn bộ `sql/*.sql`.
+
+`npm run dev` kiểm tra MySQL trước, sau đó chạy backend và frontend trong cùng một terminal (log có tiền tố `[be]`, `[fe]`). Bấm `Ctrl+C` để tắt cả hai. Frontend ở chế độ này gọi backend thật qua proxy `/api` (cấu hình trong `frontend/.env.live`).
+
+### Các lệnh khác
+
+| Lệnh | Tác dụng |
+|---|---|
+| `npm run dev:mock` | Chỉ chạy frontend với dữ liệu giả (`frontend/src/mock`), không cần MySQL hay backend |
+| `npm run db:reset` | Xóa và tạo lại `cgv_db` từ `sql/01` → `sql/09` (mất dữ liệu đã thêm tay) |
+| `npm run db:reload` | Chỉ nạp lại procedure/trigger/function (`sql/03` trở đi), **giữ nguyên dữ liệu**. Dùng sau khi sửa một file SQL |
+| `npm run db:check` | Kiểm tra kết nối MySQL và đã có `cgv_db` chưa |
+| `npm run db:up` | Bật MySQL bằng Docker (`docker compose up -d`) |
+| `docker compose down -v` | Tắt container và xóa sạch dữ liệu Docker; lần `db:up` sau sẽ nạp lại từ đầu |
+
+Các lệnh `db:*` nạp SQL bằng thư viện `mysql2` của backend nên chạy được với cả MySQL cài trên máy lẫn Docker, không cần `mysql` CLI. Thông số kết nối lấy từ `backend/.env`. Nếu không muốn dùng script, có thể mở MySQL Workbench và chạy lần lượt các file `sql/01_schema.sql` → `sql/09_function_available_points.sql`.
+
+*Kết nối bằng MySQL Workbench / DBeaver / VS Code*: `localhost:3306`, database `cgv_db`, user và mật khẩu như trong `backend/.env`.
 
 ---
 
-## 2. Hướng dẫn chạy Backend (Node.js + Express)
+## 2. Chuẩn bị theo hệ điều hành
 
-Backend lắng nghe tại cổng **`4000`**, cung cấp 11 REST API kết nối trực tiếp đến MySQL `cgv_db`.
+Chọn **một** cách chạy MySQL: Docker **hoặc** MySQL cài trên máy. Cả hai cùng dùng cổng `3306`, nên không bật cùng lúc.
 
-```bash
-cd backend
-npm install
-```
+### Windows
 
-Tạo file `backend/.env` (sao chép từ `backend/.env.example`):
-```env
-PORT=4000
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=root
-DB_NAME=cgv_db
-```
+Chạy các lệnh `npm` trong **PowerShell** hoặc **CMD**.
 
-*(Tùy chọn)* Nạp nhanh toàn bộ 7 file Procedure/Trigger/Function vào MySQL container:
+**Cách A: MySQL cài trên máy (service `MySQL80`)**
 ```powershell
-powershell -File scripts/InstallProcedures.ps1
+Get-Service MySQL80                              # Status phải là Running
+Start-Service MySQL80                            # nếu đang Stopped (PowerShell quyền Administrator)
+Copy-Item backend\.env.example backend\.env      # rồi sửa DB_PASSWORD = mật khẩu root của MySQL80
+npm run setup
 ```
 
-Khởi chạy server backend:
-```bash
-npm run dev
-```
-*Kiểm tra kết nối*: Mở `http://localhost:4000/api/health` ➔ Trả về `{ "status": "UP", "db": "cgv_db", "version": "8.0.x" }`.
+**Cách B: Docker Desktop**
+1. Cài và mở [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+2. Nếu máy có service `MySQL80` thì tắt để nhường cổng 3306 (PowerShell quyền Administrator):
+   ```powershell
+   Stop-Service MySQL80
+   Set-Service MySQL80 -StartupType Manual   # không tự bật lại khi khởi động máy
+   ```
+3. Chạy `npm run setup`. Script tự bật container nếu MySQL chưa chạy.
+
+### Linux (Ubuntu/Debian)
+
+1. **Node.js 20+**: cài qua [nvm](https://github.com/nvm-sh/nvm) hoặc [NodeSource](https://github.com/nodesource/distributions). Bản `nodejs` trong repo Ubuntu thường quá cũ.
+2. **Chọn một trong hai cách cài MySQL:**
+   - **Docker (khuyên dùng):** cài Docker Engine theo [hướng dẫn chính thức](https://docs.docker.com/engine/install/ubuntu/). Cách này có sẵn `docker compose`. Nếu cài `docker.io` từ repo Ubuntu thì cài thêm `docker-compose-v2`. Sau đó cho phép chạy Docker không cần `sudo`:
+     ```bash
+     sudo systemctl enable --now docker
+     sudo usermod -aG docker $USER
+     newgrp docker        # hoặc đăng xuất rồi đăng nhập lại
+     docker ps            # không còn báo "permission denied"
+     ```
+   - **MySQL cài trên máy:** chạy `sudo apt install mysql-server`. Trên Ubuntu, `root` mặc định đăng nhập bằng `auth_socket` nên backend không vào được bằng mật khẩu. Đặt mật khẩu cho `root` (khớp với `backend/.env`):
+     ```bash
+     sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY 'root';"
+     ```
+3. Chạy `npm run setup`.
+
+**macOS** làm tương tự Linux: dùng Docker Desktop, hoặc chạy `brew install mysql && brew services start mysql` rồi đặt mật khẩu `root` khớp với `backend/.env`.
+
+### WSL (Windows Subsystem for Linux)
+
+Làm theo phần **Linux** ở trên, chạy bên trong WSL. Nếu đã cài Docker Desktop trên Windows thì không cần cài Docker trong WSL: bật **Docker Desktop → Settings → Resources → WSL Integration** cho distro của bạn. Ngoài ra cần lưu ý:
+
+- **Chạy mọi thứ trong WSL** (cả `npm` lẫn `docker`), không chạy lẫn với PowerShell. `node_modules` cài trên hệ điều hành nào chỉ chạy được trên hệ điều hành đó (xem lỗi `esbuild` ở bảng dưới).
+- **`localhost` trong WSL không phải Windows**: backend chạy trong WSL không kết nối được service `MySQL80` trên Windows. Hãy dùng MySQL bằng Docker trong WSL.
+- **Trình duyệt trên Windows** vẫn mở `http://localhost:5173` bình thường, vì WSL2 tự chuyển cổng sang Windows.
+- **Nên clone repo vào thư mục home của WSL** (`~/...`) thay vì `/mnt/c` hay `/mnt/d`. Truy cập ổ Windows từ WSL chậm, và tự reload khi sửa file (Vite, `node --watch`) có thể không hoạt động.
+
+### Lỗi thường gặp
+
+| Thông báo | Nguyên nhân | Cách sửa |
+|---|---|---|
+| `Không kết nối được MySQL tại localhost:3306` | MySQL chưa chạy. Trên WSL: đang trỏ tới MySQL của Windows | Bật MySQL (`npm run db:up` hoặc service MySQL). Trên WSL dùng Docker |
+| `MySQL từ chối user "root"` | `DB_PASSWORD` trong `backend/.env` sai. Trên Ubuntu: `root` đang dùng `auth_socket` | Sửa `backend/.env`, hoặc đặt mật khẩu như ở phần Linux, rồi `npm run db:reset` |
+| `permission denied ... /var/run/docker.sock` | User chưa thuộc nhóm `docker` | `sudo usermod -aG docker $USER`, rồi đăng nhập lại (WSL: `wsl --shutdown` trong PowerShell) |
+| `docker: 'compose' is not a docker command` | Thiếu plugin Docker Compose v2 | `sudo apt install docker-compose-v2` (hoặc `docker-compose-plugin` từ repo Docker) |
+| `port is already allocated` / `address already in use` (3306) | Một MySQL khác đang giữ cổng 3306 | Tắt MySQL đó (Windows: `Stop-Service MySQL80`, Linux: `sudo systemctl stop mysql`) |
+| `You installed esbuild for another platform` | `node_modules` được cài từ hệ điều hành khác (Windows ↔ WSL/Linux) | Xóa `node_modules`, `backend/node_modules`, `frontend/node_modules` rồi `npm run setup` |
 
 ---
 
-## 3. Hướng dẫn chạy Frontend (React + Vite)
+## 3. Backend và Frontend
 
-Frontend là ứng dụng **Cinema Admin** quản trị phim, tra cứu suất chiếu/giá vé và xem thống kê lấp đầy ghế.
+- **Backend** (`backend/`, Node.js + Express): cổng **`4000`**, cung cấp 11 REST API kết nối trực tiếp đến `cgv_db`. Kiểm tra: mở `http://localhost:4000/api/health`, kết quả mong đợi là `{ "status": "UP", "db": "cgv_db", "version": "8.0.x" }`. Chi tiết xem [backend/README.md](backend/README.md).
+- **Frontend** (`frontend/`, React + Vite): ứng dụng **Cinema Admin** quản trị phim, tra cứu suất chiếu/giá vé và xem thống kê lấp đầy ghế, tại `http://localhost:5173`.
+  - `npm run dev` (gốc): gọi backend thật. Vite proxy các request `/api` sang `http://localhost:4000`.
+  - `npm run dev:mock` (gốc): dùng dữ liệu giả, frontend tự giả lập luật kiểm tra giống SQL.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Trình duyệt tự động mở tại `http://localhost:5173`.
-
-### Chế độ dữ liệu của Frontend (`frontend/.env`):
-- **Chế độ Mock (Mặc định)**: Không cần bật backend hay MySQL. Frontend tự giả lập dữ liệu và luật kiểm tra giống hệt SQL.
-- **Chế độ gọi Backend thật**: Đặt biến môi trường trong `frontend/.env`:
-  ```env
-  VITE_USE_MOCK=false
-  ```
-  Vite sẽ tự động proxy các request `/api` sang `http://localhost:4000`.
+Vẫn có thể chạy riêng từng phần như trước: `cd backend && npm run dev` hoặc `cd frontend && npm run dev`. Chạy frontend riêng thì mặc định dùng mock, muốn gọi backend thì đặt `VITE_USE_MOCK=false` trong `frontend/.env`.
 
 ---
 
@@ -113,5 +163,5 @@ Các ràng buộc cần trigger/procedure (RB1, RB2, RB3, RB5–7, RB10, RB12, R
 ---
 
 ## 6. Tài liệu Handoff & Đặc tả API
-- Xem chi tiết danh sách 11 API endpoints, cấu trúc request/response JSON và checklist task bàn giao tại: [`handoff/BackendApiSpec.md`](handoff/BackendApiSpec.md).
-- Gợi ý thủ tục thống kê lấp đầy ghế: [`handoff/Goi Y SQL/ProcThongKeLapDayGhe.sql`](handoff/Goi%20Y%20SQL/ProcThongKeLapDayGhe.sql).
+- Xem chi tiết danh sách 11 API endpoints, cấu trúc request/response JSON và checklist task bàn giao tại: [`docs/BackendApiSpec.md`](docs/BackendApiSpec.md).
+- Thủ tục thống kê lấp đầy ghế: [`sql/08_procedure_occupancy_stats.sql`](sql/08_procedure_occupancy_stats.sql).

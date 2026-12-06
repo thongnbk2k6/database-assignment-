@@ -1,0 +1,13 @@
+digraph arch {
+  graph [rankdir=TB, fontname="Times New Roman", fontsize=12, nodesep=0.4, ranksep=0.45];
+  node [shape=box, style="rounded", fontname="Times New Roman", fontsize=11, color="#404040", margin="0.15,0.08"];
+  edge [fontname="Times New Roman", fontsize=10, color="#555555", arrowsize=0.7];
+  browser [label="Trình duyệt\nReact 18 + Ant Design\n(Vite, cổng 5173)"];
+  proxy [label="Vite dev proxy\n/api → localhost:4000"];
+  api [label=<<B>Backend Express</B> (cổng 4000)<BR/>Routes: kiểm tra tham số HTTP<BR/>Repositories: CALL / SELECT<BR/>SqlErrorMapper: 1644 → HTTP 400>];
+  db [label=<<B>MySQL 8.0 – cgv_db</B><BR/>27 bảng, 43 CHECK, 40 FK<BR/>sp_ThemPhim, sp_SuaPhim, sp_XoaPhim<BR/>sp_SearchMovies, sp_ThongKeLapDayGhe<BR/>fn_GiaVeApDung, fn_AvailablePoints<BR/>6 trigger>];
+  browser -> proxy [label="HTTP JSON"];
+  proxy -> api;
+  api -> db [label="mysql2 pool\n(charset utf8mb4)"];
+  db -> api [label="result set /\nSIGNAL 45000", style=dashed];
+}

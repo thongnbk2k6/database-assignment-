@@ -168,7 +168,7 @@ function showtimeDetail(id) {
   };
 }
 
-/** Bảng định tuyến: [method, regex, handler(match, params, body)] — khớp đúng hợp đồng API trong handoff/BackendApiSpec.md */
+/** Bảng định tuyến: [method, regex, handler(match, params, body)] — khớp đúng hợp đồng API trong docs/BackendApiSpec.md */
 const routes = [
   ['get', /^\/genres$/, () => db.genres],
   ['get', /^\/cinemas$/, () => db.cinemas],

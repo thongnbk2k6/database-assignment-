@@ -258,7 +258,7 @@ CALL sp_TestDb_Val('S42','SCHEMA','sp_ThemPhim co tham so OUT p_MaPhim',
 CALL sp_TestDb_Val('D01','DATA','SucChua moi phong = so ghe thuc te (thuoc tinh dan xuat)',
     "SET @t_actual = (SELECT COUNT(*) FROM SCREENING_ROOM r WHERE r.SucChua <> (SELECT COUNT(*) FROM SEAT s WHERE s.MaRap = r.MaRap AND s.SoPhong = r.SoPhong))", '0');
 CALL sp_TestDb_Val('D02','DATA','Moi phong mau co 24 ghe',
-    "SET @t_actual = (SELECT COUNT(*) FROM SCREENING_ROOM WHERE SucChua = 24)", '5');
+    "SET @t_actual = (SELECT COUNT(*) FROM SCREENING_ROOM WHERE SucChua <> 24)", '0');
 CALL sp_TestDb_Val('D03','DATA','RB14: ghe DA_DAT nao cung co dung 1 ve',
     "SET @t_actual = (SELECT COUNT(*) FROM SHOWTIME_SEAT ss WHERE ss.TrangThaiGhe = 'DA_DAT' AND NOT EXISTS (SELECT 1 FROM TICKET t WHERE t.MaSuatChieu = ss.MaSuatChieu AND t.MaRap = ss.MaRap AND t.SoPhong = ss.SoPhong AND t.KyHieuHang = ss.KyHieuHang AND t.SoGhe = ss.SoGhe AND t.MaDon = ss.MaDon))", '0');
 CALL sp_TestDb_Val('D04','DATA','RB14: ve nao cung ung voi ghe DA_DAT cua cung don',

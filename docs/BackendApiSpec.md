@@ -73,8 +73,8 @@
 
 ## 4. Gợi ý cho Thủ tục Thống kê (Yêu cầu 2.3)
 
-File SQL gợi ý đã được chuẩn bị sẵn và kiểm tra tương thích trên MySQL 8:
-📁 **`handoff/Goi Y SQL/ProcThongKeLapDayGhe.sql`**
+Thủ tục đã được cài đặt và kiểm tra tương thích trên MySQL 8:
+📁 **`sql/08_procedure_occupancy_stats.sql`**
 
 * **Thủ tục**: `sp_ThongKeLapDayGhe(p_Thang, p_Nam, p_MaPhim, p_TyLeToiThieu, p_ThoiDiemXet)`
 * **Kỹ thuật CSDL**: Thực hiện `JOIN` qua 5 bảng (`SHOWTIME`, `MOVIE`, `SCREENING_ROOM`, `CINEMA`, `SHOWTIME_SEAT`), sử dụng hàm tổng hợp `COUNT`/`SUM`, mệnh đề `GROUP BY`, `HAVING` (lọc theo tỷ lệ tối thiểu), và `ORDER BY` theo tỷ lệ giảm dần.
@@ -116,10 +116,7 @@ Dưới đây là lộ trình các đầu việc cụ thể để bạn phụ tr
   - Kiểm tra kết nối cổng `3306` (user: `root`, pass: `root`, database: `cgv_db`).
 - [ ] **Task 1.2 — Nạp toàn bộ Procedures, Triggers, Functions**:
   - Toàn bộ 9 file SQL đã có sẵn trong thư mục `sql/` từ `01` đến `09`.
-  - Cách nhanh nhất: Mở PowerShell tại thư mục `backend/` và chạy:
-    ```powershell
-    powershell -File scripts/InstallProcedures.ps1
-    ```
+  - Cách nhanh nhất: ở thư mục gốc chạy `npm run db:reset` (tạo lại toàn bộ) hoặc `npm run db:reload` (chỉ nạp lại procedure/trigger/function, giữ dữ liệu).
   - Hoặc mở MySQL Workbench chạy lần lượt các file từ `sql/03_...` đến `sql/09_...`.
 - [ ] **Task 1.3 — Kiểm tra danh mục đối tượng trong CSDL**:
   - Đảm bảo đã có đầy đủ: `sp_ThemPhim`, `sp_SuaPhim`, `sp_XoaPhim`, `sp_SearchMovies`, `sp_ThongKeLapDayGhe`, `fn_GiaVeApDung`, `fn_AvailablePoints`.

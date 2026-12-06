@@ -196,12 +196,91 @@ BEGIN
         'UPDATE PRICE_RULE SET HieuLucDen = ''2029-12-31'' WHERE MaQuyTac = @cgv_rule_main',
         NULL, 3819, 'chk_price_hieuluc');
 
+    -- Hồi quy: khoảng sai do CHECK chk_price_hieuluc từ chối (3819), trigger không báo nhầm là chồng lấn.
+    -- Thử cả phạm vi không có giá cũ, đổi đầu, và đổi đồng thời hai mốc.
+    CALL sp_TestPriceRule_Case('T50 INSERT dau bang cuoi ngoai khoang gia cu',
+        'INSERT INTO PRICE_RULE (DinhDangChieu,KhungGio,HieuLucTu,HieuLucDen,MucGia,MaLoaiGhe,MaLoaiVe) VALUES (''2D'',''TOI'',''2044-01-15'',''2044-01-15'',100000,@cgv_test_seat,@cgv_test_ticket)',
+        NULL, 3819, 'chk_price_hieuluc');
+    CALL sp_TestPriceRule_Case('T51 INSERT khoang nguoc ngoai khoang gia cu',
+        'INSERT INTO PRICE_RULE (DinhDangChieu,KhungGio,HieuLucTu,HieuLucDen,MucGia,MaLoaiGhe,MaLoaiVe) VALUES (''2D'',''TOI'',''2044-01-20'',''2044-01-10'',100000,@cgv_test_seat,@cgv_test_ticket)',
+        NULL, 3819, 'chk_price_hieuluc');
+    CALL sp_TestPriceRule_Case('T52 UPDATE dau bang cuoi bang cach doi dau',
+        'UPDATE PRICE_RULE SET HieuLucTu=HieuLucDen WHERE MaQuyTac=@cgv_rule_main',
+        NULL, 3819, 'chk_price_hieuluc');
+    CALL sp_TestPriceRule_Case('T53 UPDATE ca hai moc thanh bang nhau',
+        'UPDATE PRICE_RULE SET HieuLucTu=''2044-01-15'',HieuLucDen=''2044-01-15'' WHERE MaQuyTac=@cgv_rule_main',
+        NULL, 3819, 'chk_price_hieuluc');
+    CALL sp_TestPriceRule_Case('T54 Khong luu khoang rong hoac nguoc',
+        'SET @cgv_test_actual=(SELECT COUNT(*) FROM PRICE_RULE WHERE MaLoaiGhe=@cgv_test_seat AND MaLoaiVe=@cgv_test_ticket AND HieuLucTu >= HieuLucDen)',
+        0, 0, NULL);
+
     CALL sp_TestPriceRule_Case('T28 INSERT nhieu dong, mot dong trung',
         'INSERT INTO PRICE_RULE (DinhDangChieu,KhungGio,HieuLucTu,HieuLucDen,MucGia,MaLoaiGhe,MaLoaiVe) VALUES (''2D'',''TOI'',''2030-05-01'',''2030-06-01'',100000,@cgv_test_seat,@cgv_test_ticket),(''2D'',''TOI'',''2030-01-10'',''2030-01-20'',100000,@cgv_test_seat,@cgv_test_ticket)',
         NULL, 1644, 'RB15:');
     CALL sp_TestPriceRule_Case('T29 INSERT bi tu choi khong de lai dong',
         'SET @cgv_test_actual = (SELECT COUNT(*) FROM PRICE_RULE WHERE MaLoaiGhe = @cgv_test_seat AND MaLoaiVe = @cgv_test_ticket AND HieuLucTu = ''2030-05-01'')',
         0, 0, NULL);
+
+    -- Bổ sung review RB15: NULL khi UPDATE, đổi PK, độ chính xác một giây,
+    -- và tính nguyên tử của statement có nhiều dòng.
+    CALL sp_TestPriceRule_Case('T32 UPDATE bat dau NULL',
+        'UPDATE PRICE_RULE SET HieuLucTu=NULL WHERE MaQuyTac=@cgv_rule_main',
+        NULL, 1048, 'HieuLucTu');
+    CALL sp_TestPriceRule_Case('T33 UPDATE ket thuc NULL',
+        'UPDATE PRICE_RULE SET HieuLucDen=NULL WHERE MaQuyTac=@cgv_rule_main',
+        NULL, 1048, 'HieuLucDen');
+    CALL sp_TestPriceRule_Case('T34 Doi PK khong tu xung dot',
+        'UPDATE PRICE_RULE SET MaQuyTac=-@cgv_rule_main WHERE MaQuyTac=@cgv_rule_main',
+        NULL, 0, NULL);
+    CALL sp_TestPriceRule_Case('T35 Doi PK da luu dung dong',
+        'SET @cgv_test_actual=(SELECT COUNT(*) FROM PRICE_RULE WHERE MaQuyTac=-@cgv_rule_main AND MucGia=105000)',
+        1, 0, NULL);
+    CALL sp_TestPriceRule_Case('T36 Khoi phuc PK',
+        'UPDATE PRICE_RULE SET MaQuyTac=@cgv_rule_main WHERE MaQuyTac=-@cgv_rule_main',
+        NULL, 0, NULL);
+    CALL sp_TestPriceRule_Case('T37 Doi PK va khoang gay trung',
+        'UPDATE PRICE_RULE SET MaQuyTac=-@cgv_rule_main,HieuLucDen=''2030-02-15'' WHERE MaQuyTac=@cgv_rule_main',
+        NULL, 1644, 'RB15:');
+    CALL sp_TestPriceRule_Case('T38 UPDATE loi giu PK va khoang cu',
+        'SET @cgv_test_actual=(SELECT COUNT(*) FROM PRICE_RULE WHERE MaQuyTac=@cgv_rule_main AND HieuLucDen=''2030-01-31'')',
+        1, 0, NULL);
+    CALL sp_TestPriceRule_Case('T39 Giao nhau chi mot giay',
+        'INSERT INTO PRICE_RULE (DinhDangChieu,KhungGio,HieuLucTu,HieuLucDen,MucGia,MaLoaiGhe,MaLoaiVe) VALUES (''2D'',''TOI'',''2030-01-30 23:59:59'',''2030-01-31 00:00:01'',100000,@cgv_test_seat,@cgv_test_ticket)',
+        NULL, 1644, 'RB15:');
+    CALL sp_TestPriceRule_Case('T40 Khoang cach mot giay duoc phep',
+        'INSERT INTO PRICE_RULE (DinhDangChieu,KhungGio,HieuLucTu,HieuLucDen,MucGia,MaLoaiGhe,MaLoaiVe) VALUES (''2D'',''TOI'',''2030-01-31 00:00:01'',''2030-01-31 00:00:02'',100000,@cgv_test_seat,@cgv_test_ticket)',
+        NULL, 0, NULL);
+    CALL sp_TestPriceRule_Case('T41 Hai dong moi tu chong lan',
+        'INSERT INTO PRICE_RULE (DinhDangChieu,KhungGio,HieuLucTu,HieuLucDen,MucGia,MaLoaiGhe,MaLoaiVe) VALUES (''2D'',''TOI'',''2040-01-01'',''2040-03-01'',100000,@cgv_test_seat,@cgv_test_ticket),(''2D'',''TOI'',''2040-02-01'',''2040-04-01'',110000,@cgv_test_seat,@cgv_test_ticket)',
+        NULL, 1644, 'RB15:');
+    CALL sp_TestPriceRule_Case('T42 INSERT loi rollback ca hai dong moi',
+        'SET @cgv_test_actual=(SELECT COUNT(*) FROM PRICE_RULE WHERE MaLoaiGhe=@cgv_test_seat AND MaLoaiVe=@cgv_test_ticket AND HieuLucTu >= ''2040-01-01'')',
+        0, 0, NULL);
+
+    INSERT INTO PRICE_RULE (DinhDangChieu,KhungGio,HieuLucTu,HieuLucDen,MucGia,MaLoaiGhe,MaLoaiVe) VALUES
+    ('2D','TOI','2041-01-01','2041-02-01',100000,@cgv_test_seat,@cgv_test_ticket),
+    ('2D','TOI','2041-03-01','2041-04-01',110000,@cgv_test_seat,@cgv_test_ticket);
+    CALL sp_TestPriceRule_Case('T43 UPDATE nhieu dong tu tao chong lan',
+        'UPDATE PRICE_RULE SET HieuLucTu=''2041-05-01'',HieuLucDen=''2041-06-01'' WHERE MaLoaiGhe=@cgv_test_seat AND MaLoaiVe=@cgv_test_ticket AND HieuLucTu >= ''2041-01-01'' ORDER BY MaQuyTac',
+        NULL, 1644, 'RB15:');
+    CALL sp_TestPriceRule_Case('T44 UPDATE loi rollback ca dong da sua truoc',
+        'SET @cgv_test_actual=(SELECT COUNT(*) FROM PRICE_RULE WHERE MaLoaiGhe=@cgv_test_seat AND MaLoaiVe=@cgv_test_ticket AND ((HieuLucTu=''2041-01-01'' AND HieuLucDen=''2041-02-01'') OR (HieuLucTu=''2041-03-01'' AND HieuLucDen=''2041-04-01'')))',
+        2, 0, NULL);
+    CALL sp_TestPriceRule_Case('T45 UPDATE nhieu dong hop le',
+        'UPDATE PRICE_RULE SET HieuLucTu=DATE_ADD(HieuLucTu,INTERVAL 6 MONTH),HieuLucDen=DATE_ADD(HieuLucDen,INTERVAL 6 MONTH) WHERE MaLoaiGhe=@cgv_test_seat AND MaLoaiVe=@cgv_test_ticket AND HieuLucTu >= ''2041-01-01'' ORDER BY MaQuyTac',
+        NULL, 0, NULL);
+    CALL sp_TestPriceRule_Case('T46 UPDATE hop le da sua ca hai dong',
+        'SET @cgv_test_actual=(SELECT COUNT(*) FROM PRICE_RULE WHERE MaLoaiGhe=@cgv_test_seat AND MaLoaiVe=@cgv_test_ticket AND ((HieuLucTu=''2041-07-01'' AND HieuLucDen=''2041-08-01'') OR (HieuLucTu=''2041-09-01'' AND HieuLucDen=''2041-10-01'')))',
+        2, 0, NULL);
+    CALL sp_TestPriceRule_Case('T47 Trung hoan toan khac gia',
+        'INSERT INTO PRICE_RULE (DinhDangChieu,KhungGio,HieuLucTu,HieuLucDen,MucGia,MaLoaiGhe,MaLoaiVe) VALUES (''2D'',''TOI'',''2030-01-01'',''2030-01-31'',99999,@cgv_test_seat,@cgv_test_ticket)',
+        NULL, 1644, 'RB15:');
+    CALL sp_TestPriceRule_Case('T48 Cung dau hieu luc, khac cuoi',
+        'INSERT INTO PRICE_RULE (DinhDangChieu,KhungGio,HieuLucTu,HieuLucDen,MucGia,MaLoaiGhe,MaLoaiVe) VALUES (''2D'',''TOI'',''2030-01-01'',''2030-01-02'',100000,@cgv_test_seat,@cgv_test_ticket)',
+        NULL, 1644, 'RB15:');
+    CALL sp_TestPriceRule_Case('T49 Cung cuoi hieu luc, khac dau',
+        'INSERT INTO PRICE_RULE (DinhDangChieu,KhungGio,HieuLucTu,HieuLucDen,MucGia,MaLoaiGhe,MaLoaiVe) VALUES (''2D'',''TOI'',''2030-01-30'',''2030-01-31'',100000,@cgv_test_seat,@cgv_test_ticket)',
+        NULL, 1644, 'RB15:');
     CALL sp_TestPriceRule_Case('T30 DELETE duoc phep',
         'DELETE FROM PRICE_RULE WHERE MaQuyTac = @cgv_rule_main',
         NULL, 0, NULL);
@@ -304,6 +383,35 @@ BEGIN
     CALL sp_TestPriceRule_Case('F36 Lay gia lich su, khong dung NOW',
         'SET @cgv_test_actual = fn_GiaVeApDung(8,1,1)', 90000, 0, NULL);
 
+    -- Mức giá biên và khoảng trống dùng dữ liệu riêng, không phụ thuộc seed.
+    INSERT INTO PRICE_RULE (DinhDangChieu,KhungGio,HieuLucTu,HieuLucDen,MucGia,MaLoaiGhe,MaLoaiVe) VALUES
+    ('2D','TOI','2032-01-01','2032-02-01',1,@cgv_test_seat,@cgv_test_ticket),
+    ('2D','TOI','2032-03-01','2032-04-01',999999999999,@cgv_test_seat,@cgv_test_ticket);
+    UPDATE SHOWTIME SET GioBatDau='2032-01-15 20:00:00' WHERE MaSuatChieu=8;
+    CALL sp_TestPriceRule_Case('F38 Gia nho nhat hop le',
+        'SET @cgv_test_actual=fn_GiaVeApDung(8,@cgv_test_seat,@cgv_test_ticket)', 1, 0, NULL);
+    UPDATE SHOWTIME SET GioBatDau='2032-03-15 20:00:00' WHERE MaSuatChieu=8;
+    CALL sp_TestPriceRule_Case('F39 Gia toi da DECIMAL 12 chu so',
+        'SET @cgv_test_actual=fn_GiaVeApDung(8,@cgv_test_seat,@cgv_test_ticket)', 999999999999, 0, NULL);
+    UPDATE SHOWTIME SET GioBatDau='2032-02-15 20:00:00' WHERE MaSuatChieu=8;
+    CALL sp_TestPriceRule_Case('F40 Khoang trong khong lay gia cu hoac gia gan nhat',
+        'SET @cgv_test_actual=fn_GiaVeApDung(8,@cgv_test_seat,@cgv_test_ticket)', NULL, 1644, 'Khong co quy tac');
+    UPDATE SHOWTIME SET GioBatDau='2026-11-08 20:00:00' WHERE MaSuatChieu=8;
+    CALL sp_TestPriceRule_Case('F41 Ghe doi khong nhan gia ghe thuong',
+        'SET @cgv_test_actual=fn_GiaVeApDung(8,3,1)', 220000, 0, NULL);
+    CALL sp_TestPriceRule_Case('F42 Suat huy theo quy uoc tra gia hien tai',
+        'SET @cgv_test_actual=fn_GiaVeApDung(9,1,1)', 95000, 0, NULL);
+    CALL sp_TestPriceRule_Case('F43 Goi lap lai function trong mot SELECT',
+        'SET @cgv_test_actual=(SELECT SUM(fn_GiaVeApDung(MaSuatChieu,1,1)) FROM SHOWTIME WHERE MaSuatChieu IN (4,5,8))',
+        245000, 0, NULL);
+    CALL sp_TestPriceRule_Case('F44 Doi gia bang quy tac',
+        'UPDATE PRICE_RULE SET MucGia=96000 WHERE MaQuyTac=2', NULL, 0, NULL);
+    CALL sp_TestPriceRule_Case('F45 Tra gia phan anh thay doi du lieu',
+        'SET @cgv_test_actual=fn_GiaVeApDung(8,1,1)', 96000, 0, NULL);
+    CALL sp_TestPriceRule_Case('F46 Gia ve da ban khong bi sua theo bang gia',
+        'SET @cgv_test_actual=(SELECT COUNT(*) FROM TICKET WHERE MaVe IN (4,9,10) AND DonGia=95000)',
+        3, 0, NULL);
+
     ROLLBACK;
 
     -- Tạo dữ liệu lỗi trong bảng TẠM cùng tên; chỉ che bảng thật ở phiên này.
@@ -314,6 +422,17 @@ BEGIN
     VALUES (-1, '2D', 'TOI', '2026-01-01', '2027-01-01', 99000, 1, 1);
     CALL sp_TestPriceRule_Case('F37 Nhieu quy tac: bao loi mo ho',
         'SET @cgv_test_actual = fn_GiaVeApDung(8,1,1)', NULL, 1644, 'Co nhieu quy tac');
+    UPDATE PRICE_RULE SET MucGia=95000 WHERE MaQuyTac=-1;
+    CALL sp_TestPriceRule_Case('F47 Hai quy tac cung gia van la mo ho',
+        'SET @cgv_test_actual=fn_GiaVeApDung(8,1,1)', NULL, 1644, 'Co nhieu quy tac');
+    DELETE FROM PRICE_RULE WHERE MaQuyTac=-1;
+    CALL sp_TestPriceRule_Case('F48 Goi lai sau loi va chi con mot quy tac',
+        'SET @cgv_test_actual=fn_GiaVeApDung(8,1,1)', 95000, 0, NULL);
+    INSERT INTO PRICE_RULE (MaQuyTac,DinhDangChieu,KhungGio,HieuLucTu,HieuLucDen,MucGia,MaLoaiGhe,MaLoaiVe) VALUES
+    (-2,'2D','TOI','2026-01-01','2027-01-01',96000,1,1),
+    (-3,'2D','TOI','2026-01-01','2027-01-01',97000,1,1);
+    CALL sp_TestPriceRule_Case('F49 Ba quy tac phu hop',
+        'SET @cgv_test_actual=fn_GiaVeApDung(8,1,1)', NULL, 1644, 'Co nhieu quy tac');
     DROP TEMPORARY TABLE PRICE_RULE;
 
     -- Đối chiếu dữ liệu thật sau rollback và sau khi bỏ bảng tạm.

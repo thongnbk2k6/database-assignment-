@@ -72,8 +72,12 @@ bằng `SIGNAL SQLSTATE '45000'`, MySQL errno 1644, thông báo có tiền tố 
 
 Trigger không lặp lại NOT NULL, CHECK và FK. Chỉ kiểm tra overlap khi khoảng
 có đầu nhỏ hơn cuối; nếu khoảng rỗng, ngược hoặc NULL thì để constraint hiện
-có báo lỗi tương ứng. Khoảng hiệu lực sai vì vậy không bị che bởi thông báo
-chồng lấn.
+có báo lỗi tương ứng (`chk_price_hieuluc` báo 3819, NOT NULL báo 1048). Khoảng
+hiệu lực sai vì vậy không bị che bởi thông báo chồng lấn. Ràng buộc kiểm tra
+được bằng câu lệnh tạo bảng thì không đưa vào trigger.
+
+Đầu và cuối bằng nhau **trong cùng một dòng** là không hợp lệ. Cuối của một
+quy tắc bằng đầu của quy tắc kế tiếp vẫn hợp lệ theo RB15 (hai khoảng tiếp giáp).
 
 Script chỉ thay thế hai trigger của tác vụ này, có thể chạy lại. Việc cài trigger
 không sửa hoặc tự xác nhận toàn bộ dữ liệu cũ. Có thể kiểm tra dữ liệu cũ bằng:
@@ -95,17 +99,20 @@ Kết quả mong đợi trên seed gốc: không có cặp chồng lấn.
 
 ### Giới hạn giao dịch đồng thời
 
-**Hai trigger dùng phép đọc `EXISTS` thông thường; không bảo đảm chống chồng
-lấn giữa mọi giao dịch đồng thời.** Ví dụ, hai phiên có thể cùng kiểm tra một
-tổ hợp chưa có quy tắc và không nhìn thấy bản ghi chưa commit của phiên kia.
-Không có UNIQUE/CHECK hiện tại nào biểu diễn được việc hai khoảng giao nhau.
+**Trigger không có giao thức tuần tự hóa writer tường minh.** Không nên suy
+ra mức bảo đảm đồng thời chỉ từ điều kiện `EXISTS`: hành vi khóa còn phụ thuộc
+DML và isolation. Kiểm thử thực tế trên MySQL 8.0.46 đã tái hiện hai UPDATE
+cùng commit tạo overlap tại `READ COMMITTED`; các lịch INSERT/UPDATE đã thử
+ở `REPEATABLE READ` không tái hiện lỗi. Xem [báo cáo kiểm thử](price_rule_test_review.md)
+để biết lịch chạy, bằng chứng và giới hạn kết luận.
 
 Muốn bảo đảm khi nhiều người cùng quản lý giá, cần một giao thức tuần tự hóa
 toàn bộ các writer, chẳng hạn khóa một dòng ổn định đại diện cho phạm vi giá
 trước khi kiểm tra/ghi, hoặc một hàng đợi ghi duy nhất. Thiết kế khóa phải tính
 đến cả INSERT, UPDATE đổi tổ hợp và độ mới của snapshot sau khi chờ khóa; chỉ
 thêm một `FOR UPDATE` vào truy vấn tìm xung đột chưa đủ để khẳng định an toàn.
-Phần đó nằm ngoài triển khai hiện tại; bộ test bên dưới kiểm tra một phiên.
+Phần đó chưa được triển khai; bộ SQL kiểm tra một phiên, runner Python bổ sung
+kiểm tra nhiều phiên.
 Không áp thêm khóa lên bảng thành viên, tạo bảng khóa hay đổi isolation toàn hệ thống.
 
 ## 2.4 — Function xác định giá áp dụng
@@ -175,65 +182,64 @@ dùng hai lệnh trên. Không cần `docker compose down -v`.
 
 ## Kiểm thử và kết quả thực tế
 
-File: [`tests/price_rule.sql`](../tests/price_rule.sql). Chạy trong một kết nối
-mới, trên database mẫu của project, sau khi cài hai script:
+Đối chiếu PDF và kết quả chi tiết: [báo cáo review](price_rule_test_review.md).
+Bằng chứng máy đọc được: [`tests/results/price_rule_mysql8.json`](../tests/results/price_rule_mysql8.json).
+
+Bộ SQL [`tests/price_rule.sql`](../tests/price_rule.sql) có **105 ca**: 54 ca
+trigger, 49 ca function và 2 ca hoàn tác. Kết quả thực chạy MySQL **8.0.46**:
+**105 PASS, 0 FAIL**. Bộ test giữ các quy ước giờ chiếu, chia khung giờ như mô
+tả ở trên; đây chưa phải các chính sách được PDF chốt đầy đủ.
+
+| Nhóm | Nội dung được kiểm tra |
+|---|---|
+| T01–T31 | Giao trái/phải, bao/nằm trong, cùng giá, tiếp giáp, từng điều kiện, INSERT/UPDATE, NULL/CHECK, rollback INSERT nhiều dòng, DELETE |
+| T32–T49 | UPDATE NULL, đổi PK, PK và hiệu lực cùng đổi, overlap một giây, gap một giây, hai dòng mới tự trùng, UPDATE nhiều dòng và rollback nguyên statement, trùng đầu/cuối |
+| T50–T54 | INSERT khoảng rỗng/ngược ở phạm vi chưa có giá; UPDATE mốc đầu hoặc cả hai mốc thành bằng nhau: CHECK báo 3819, trigger không báo nhầm overlap; xác nhận không lưu dữ liệu lỗi |
+| F01–F37 | Các loại vé/ghế/định dạng, thiếu giá, đầu vào sai, mã không tồn tại, biên hiệu lực, biên khung giờ, giá lịch sử, dữ liệu mơ hồ |
+| F38–F49 | Giá 1 và 999999999999, gap giữa hai giá, ghế đôi, suất hủy theo quy ước, gọi lặp trong SELECT, sửa giá và giữ DonGia vé cũ, 2–3 quy tắc cùng khớp kể cả cùng giá, gọi lại sau lỗi |
+| C01–C02 | Hoàn tác dữ liệu, bỏ bảng tạm và tra lại giá thật |
+
+Chỉ chạy bộ SQL trên database mẫu đã có schema, seed, trigger và function:
 
 ```bash
 docker compose exec -T mysql mysql -uroot -proot --table cgv_db < tests/price_rule.sql
 ```
 
-Script tự bắt các lỗi dự kiến, đối chiếu errno/thông báo, in từng ca cùng
-`Expected`, `Actual`, `PASS/FAIL`, rồi in tổng `Total/Passed/Failed`. Ca thất
-bại khiến script báo lỗi cuối cùng; không dùng tùy chọn client `--force`.
+Runner [`tests/run_price_rule.py`](../tests/run_price_rule.py) tạo database
+`cgv_price_test_<uuid>` riêng, nạp schema/seed và hai script giá vé vào đó,
+chạy bộ SQL, kiểm tra toàn bộ nội dung 5 bảng liên quan và 6 lịch giao dịch đồng
+thời. Runner luôn thử xóa database riêng trong `finally`, không nạp schema vào
+`cgv_db` thật và không đổi isolation hay cấu hình GLOBAL. Tài khoản cần quyền
+tạo/xóa database, tạo routine/trigger và truy cập các bảng trong database test.
 
-| Ca | Nội dung | Kỳ vọng | Kết quả MySQL thực tế |
-|---|---|---|---|
-| T01 | Thêm quy tắc hợp lệ | Thành công | Chưa chạy |
-| T02–T06 | Trùng hoàn toàn/cùng giá, giao trái/phải, nằm trong/bao ngoài | Lỗi 1644, `RB15:` | Chưa chạy |
-| T07–T08 | Tiếp giáp trước và sau | Thành công | Chưa chạy |
-| T09–T12 | Khác từng điều kiện trong bốn điều kiện giá | Thành công | Chưa chạy |
-| T13–T17 | UPDATE thời gian hoặc từng điều kiện gây trùng | Lỗi 1644, `RB15:` | Chưa chạy |
-| T18–T21 | Sửa giá, không sửa gì, sửa khoảng hợp lệ và kiểm tra trạng thái | Thành công, trạng thái đúng | Chưa chạy |
-| T22–T27 | Khoảng rỗng/ngược/NULL khi INSERT hoặc UPDATE | CHECK 3819 hoặc NOT NULL 1048 | Chưa chạy |
-| T28–T29 | INSERT nhiều dòng, một dòng lỗi | Từ chối cả statement, không lưu dòng đầu | Chưa chạy |
-| T30–T31 | DELETE và đối chiếu đã xóa | Thành công | Chưa chạy |
-| F01–F10 | Người lớn, HSSV, trẻ em, VIP, sáng/chiều/tối, 2D/3D/IMAX/4DX | Đúng giá seed | Chưa chạy |
-| F11 | Các mã tồn tại nhưng không có bảng giá phù hợp | Lỗi thiếu giá | Chưa chạy |
-| F12–F20 | NULL, 0, âm cho từng tham số | Lỗi đầu vào | Chưa chạy |
-| F21–F23 | Mã không tồn tại | Lỗi đúng loại dữ liệu thiếu | Chưa chạy |
-| F24–F29 | Trước/đúng đầu, trước/đúng chỗ chuyển giá, trước/đúng cuối | Thiếu giá / 123000 / 124000 theo khoảng | Chưa chạy |
-| F30–F35 | 00:00, 11:59:59, 12:00, 17:59:59, 18:00, 23:59:59 | 70000/70000/80000/80000/95000/95000 | Chưa chạy |
-| F36 | Suất ở năm 2025 | Giá cũ 90000, không phụ thuộc NOW | Chưa chạy |
-| F37 | Hai quy tắc phù hợp | Lỗi mơ hồ, không lấy tùy một dòng | Chưa chạy |
-| C01–C02 | Sau rollback và bỏ bảng tạm | Dữ liệu khôi phục, giá thật 95000 | Chưa chạy |
+```bash
+python3 -m venv /tmp/cgv-price-venv
+/tmp/cgv-price-venv/bin/pip install -r tests/requirements.txt
+MYSQL_HOST=127.0.0.1 MYSQL_PORT=3306 MYSQL_USER=root MYSQL_PASSWORD=root \
+  /tmp/cgv-price-venv/bin/python tests/run_price_rule.py \
+  --report /tmp/cgv-price-review.json
+```
 
-Tổng cộng **70 ca**. `Total=70, Passed=70, Failed=0` là **kỳ vọng**, chưa phải
-kết quả quan sát được trong phiên triển khai này.
+Có thể dùng `MYSQL_UNIX_SOCKET` thay TCP. Runner trả mã **0** khi tất cả PASS,
+**1** nếu assertion FAIL, **2** nếu lỗi kết nối/setup/thực thi/cleanup. Lỗi đã
+biết vẫn là FAIL thật, không được đổi thành expected failure để làm xanh test.
 
-**Trạng thái xác minh:** chưa thực thi SQL trên MySQL. Docker CLI có sẵn nhưng
-`docker compose ps` và `docker compose exec` đều không truy cập được
-`/var/run/docker.sock` (`permission denied`), kể cả lần thử quyền thực thi mở
-rộng. Môi trường cũng không có `mysql`/`mysqld` độc lập; kết nối TCP MySQL từ
-phiên này không được phép. Vì vậy chưa xác nhận phiên bản server thực chạy,
-cú pháp qua server, hay kết quả PASS/FAIL. Không ghi nhận các ca là đã PASS.
+Kết quả runner đã quan sát: **114 ca, 113 PASS, 1 FAIL**. FAIL là `RACE UPDATE
+READ COMMITTED`: cả A và B commit, bảng có 1 cặp overlap. Kết quả này là bằng
+chứng cho cấu hình và lịch chạy đã ghi, không phải chứng minh mọi lịch đồng
+thời tại isolation khác đều an toàn.
 
-Kiểm tra ngoại tuyến đã thực hiện bằng Python trên các file hiện có:
-
-- 13 quy tắc giá trong seed: không có cặp chồng lấn cùng điều kiện.
-- 70 tên ca kiểm thử: đủ số lượng và không trùng tên.
-- 10 giá kỳ vọng F01–F10: khớp dữ liệu seed theo chính sách giờ đã chọn.
-- Cả 13 `TICKET.DonGia` mẫu: khớp quy tắc giá và giờ suất tương ứng.
-- Ba file SQL mới: chuỗi ký tự đóng/mở cân bằng, không có trailing whitespace.
-
-Đây là kết quả đối chiếu file và dữ liệu, không thay thế việc chạy trigger,
-cursor, handler và bộ kiểm thử trên MySQL.
+Trong phiên review, Docker socket không truy cập được và TCP 3306 không có
+server. Đã dùng MySQL 8.0.46 chính thức chạy riêng trong `/tmp`, chỉ mở Unix
+socket, binary logging tắt; schema/database ứng dụng không bị thay đổi. Điều
+kiện tạo function khi binary logging bật vẫn cần xác minh trên server đích.
 
 ### Dữ liệu thử và hoàn tác
 
-- Các ca trigger tạo loại ghế/loại vé riêng bằng UUID, dùng khoảng năm 2030.
-- Các ca biên function thêm giá năm 2031 cho các loại thử, tạm sửa thời gian
+- Các ca trigger tạo loại ghế/loại vé riêng bằng UUID, dùng khoảng năm 2029–2041.
+- Các ca biên function thêm giá năm 2031–2032 cho các loại thử, tạm sửa thời gian
   suất 8 trong cùng transaction. Tất cả các thay đổi này đều ROLLBACK.
-- Ca mơ hồ cần dữ liệu mà trigger bình thường sẽ cấm. Sau rollback, script
+- Các ca mơ hồ F37, F47–F49 cần dữ liệu mà trigger bình thường sẽ cấm. Sau rollback, script
   tạo **bảng tạm** `PRICE_RULE AS SELECT * FROM PRICE_RULE`, bổ sung một giá
   trùng vào bản sao. MySQL cho phép bảng tạm che bảng cùng tên trong phiên.
   Function được kiểm tra với bản sao này, rồi bảng tạm được xóa. Không tắt

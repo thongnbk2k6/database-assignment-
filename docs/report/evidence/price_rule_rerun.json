@@ -1,0 +1,811 @@
+{
+  "metadata": {
+    "database": "cgv_price_test_1a8628acc0b34e65b1d2222fa5b2aa86",
+    "started_at": "2026-12-06T19:42:46.403738+07:00",
+    "mysql_version": "8.0.46",
+    "isolation": "REPEATABLE-READ",
+    "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "sha256": {
+      "tests/run_price_rule.py": "7b96f0dec66cc97587cbceb51d5bc5411001363195f86b38d75fd49828059837",
+      "sql/01_schema.sql": "c4948504d6b4f8e20ace88ccfb189013e2294cb89364a4a4d034b610c1038d59",
+      "sql/02_seed.sql": "4c21b771d280bf174058425fb2d81b4dce9481d03fbf162ec15623a53537f7ee",
+      "sql/05_triggers_price_rule.sql": "f87e2270f3c40bfe722748d2c7155ebf6b908d6e405587a27b9b92c7934272dc",
+      "sql/06_function_ticket_price.sql": "711fdfb61f1daf9510bad25fc1486cded6f0ac4f0cf38448414188d002ff1ce3",
+      "tests/price_rule.sql": "fa6025445ad8f20ddae7d8c118d14c3a00d4e1ec63742b7bee729206d8f2dc23"
+    },
+    "database_dropped": true
+  },
+  "summary": {
+    "total": 114,
+    "passed": 113,
+    "failed": 1
+  },
+  "error": null,
+  "results": [
+    {
+      "TestCase": "SEED RB15",
+      "Result": "PASS",
+      "Expected": "0 overlap pairs",
+      "Actual": 0
+    },
+    {
+      "TestCase": "T01 INSERT hop le",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T02 Trung hoan toan, cung gia",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T03 Giao nhau ben trai",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T04 Giao nhau ben phai",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T05 Khoang moi nam trong khoang cu",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T06 Khoang moi bao khoang cu",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T07 Tiep giap truoc",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T08 Tiep giap sau",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T09 Trung thoi gian, khac loai ghe",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T10 Trung thoi gian, khac loai ve",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T11 Trung thoi gian, khac dinh dang",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T12 Trung thoi gian, khac khung gio",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T13 UPDATE khoang gay trung",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T14 UPDATE loai ghe gay trung",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T15 UPDATE loai ve gay trung",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T16 UPDATE dinh dang gay trung",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T17 UPDATE khung gio gay trung",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T18 UPDATE gia, khong tu xung dot",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T19 UPDATE giu nguyen du lieu",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T20 UPDATE khoang khong trung",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T21 Kiem tra dong sau cac UPDATE",
+      "Expected": "Gia tri = 1",
+      "Actual": "Gia tri = 1",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T22 INSERT khoang rong: CHECK",
+      "Expected": "ERROR 3819: chk_price_hieuluc",
+      "Actual": "ERROR 3819 [HY000]: Check constraint 'chk_price_hieuluc' is violated.",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T23 INSERT khoang nguoc: CHECK",
+      "Expected": "ERROR 3819: chk_price_hieuluc",
+      "Actual": "ERROR 3819 [HY000]: Check constraint 'chk_price_hieuluc' is violated.",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T24 INSERT bat dau NULL: NOT NULL",
+      "Expected": "ERROR 1048: HieuLucTu",
+      "Actual": "ERROR 1048 [23000]: Column 'HieuLucTu' cannot be null",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T25 INSERT ket thuc NULL: NOT NULL",
+      "Expected": "ERROR 1048: HieuLucDen",
+      "Actual": "ERROR 1048 [23000]: Column 'HieuLucDen' cannot be null",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T26 UPDATE khoang rong: CHECK",
+      "Expected": "ERROR 3819: chk_price_hieuluc",
+      "Actual": "ERROR 3819 [HY000]: Check constraint 'chk_price_hieuluc' is violated.",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T27 UPDATE khoang nguoc: CHECK",
+      "Expected": "ERROR 3819: chk_price_hieuluc",
+      "Actual": "ERROR 3819 [HY000]: Check constraint 'chk_price_hieuluc' is violated.",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T50 INSERT dau bang cuoi ngoai khoang gia cu",
+      "Expected": "ERROR 3819: chk_price_hieuluc",
+      "Actual": "ERROR 3819 [HY000]: Check constraint 'chk_price_hieuluc' is violated.",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T51 INSERT khoang nguoc ngoai khoang gia cu",
+      "Expected": "ERROR 3819: chk_price_hieuluc",
+      "Actual": "ERROR 3819 [HY000]: Check constraint 'chk_price_hieuluc' is violated.",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T52 UPDATE dau bang cuoi bang cach doi dau",
+      "Expected": "ERROR 3819: chk_price_hieuluc",
+      "Actual": "ERROR 3819 [HY000]: Check constraint 'chk_price_hieuluc' is violated.",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T53 UPDATE ca hai moc thanh bang nhau",
+      "Expected": "ERROR 3819: chk_price_hieuluc",
+      "Actual": "ERROR 3819 [HY000]: Check constraint 'chk_price_hieuluc' is violated.",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T54 Khong luu khoang rong hoac nguoc",
+      "Expected": "Gia tri = 0",
+      "Actual": "Gia tri = 0",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T28 INSERT nhieu dong, mot dong trung",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T29 INSERT bi tu choi khong de lai dong",
+      "Expected": "Gia tri = 0",
+      "Actual": "Gia tri = 0",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T32 UPDATE bat dau NULL",
+      "Expected": "ERROR 1048: HieuLucTu",
+      "Actual": "ERROR 1048 [23000]: Column 'HieuLucTu' cannot be null",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T33 UPDATE ket thuc NULL",
+      "Expected": "ERROR 1048: HieuLucDen",
+      "Actual": "ERROR 1048 [23000]: Column 'HieuLucDen' cannot be null",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T34 Doi PK khong tu xung dot",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T35 Doi PK da luu dung dong",
+      "Expected": "Gia tri = 1",
+      "Actual": "Gia tri = 1",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T36 Khoi phuc PK",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T37 Doi PK va khoang gay trung",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T38 UPDATE loi giu PK va khoang cu",
+      "Expected": "Gia tri = 1",
+      "Actual": "Gia tri = 1",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T39 Giao nhau chi mot giay",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T40 Khoang cach mot giay duoc phep",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T41 Hai dong moi tu chong lan",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T42 INSERT loi rollback ca hai dong moi",
+      "Expected": "Gia tri = 0",
+      "Actual": "Gia tri = 0",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T43 UPDATE nhieu dong tu tao chong lan",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T44 UPDATE loi rollback ca dong da sua truoc",
+      "Expected": "Gia tri = 2",
+      "Actual": "Gia tri = 2",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T45 UPDATE nhieu dong hop le",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T46 UPDATE hop le da sua ca hai dong",
+      "Expected": "Gia tri = 2",
+      "Actual": "Gia tri = 2",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T47 Trung hoan toan khac gia",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T48 Cung dau hieu luc, khac cuoi",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T49 Cung cuoi hieu luc, khac dau",
+      "Expected": "ERROR 1644: RB15:",
+      "Actual": "ERROR 1644 [45000]: RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T30 DELETE duoc phep",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "T31 DELETE da bo quy tac",
+      "Expected": "Gia tri = 0",
+      "Actual": "Gia tri = 0",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F01 Nguoi lon 2D toi ghe thuong",
+      "Expected": "Gia tri = 95000",
+      "Actual": "Gia tri = 95000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F02 HSSV 2D toi ghe thuong",
+      "Expected": "Gia tri = 75000",
+      "Actual": "Gia tri = 75000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F03 Nguoi lon 2D toi ghe VIP",
+      "Expected": "Gia tri = 110000",
+      "Actual": "Gia tri = 110000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F04 Nguoi lon 2D sang",
+      "Expected": "Gia tri = 70000",
+      "Actual": "Gia tri = 70000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F05 Tre em 2D sang",
+      "Expected": "Gia tri = 55000",
+      "Actual": "Gia tri = 55000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F06 Nguoi lon 2D chieu",
+      "Expected": "Gia tri = 80000",
+      "Actual": "Gia tri = 80000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F07 Dinh dang 3D",
+      "Expected": "Gia tri = 120000",
+      "Actual": "Gia tri = 120000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F08 Dinh dang IMAX",
+      "Expected": "Gia tri = 180000",
+      "Actual": "Gia tri = 180000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F09 IMAX ghe VIP",
+      "Expected": "Gia tri = 200000",
+      "Actual": "Gia tri = 200000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F10 Dinh dang 4DX, suat lich su",
+      "Expected": "Gia tri = 190000",
+      "Actual": "Gia tri = 190000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F11 Khong co gia cho to hop hop le",
+      "Expected": "ERROR 1644: Khong co quy tac",
+      "Actual": "ERROR 1644 [45000]: Khong co quy tac gia phu hop",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F12 MaSuatChieu NULL",
+      "Expected": "ERROR 1644: so nguyen duong",
+      "Actual": "ERROR 1644 [45000]: MaSuatChieu, MaLoaiGhe va MaLoaiVe phai la so nguyen duong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F13 MaLoaiGhe NULL",
+      "Expected": "ERROR 1644: so nguyen duong",
+      "Actual": "ERROR 1644 [45000]: MaSuatChieu, MaLoaiGhe va MaLoaiVe phai la so nguyen duong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F14 MaLoaiVe NULL",
+      "Expected": "ERROR 1644: so nguyen duong",
+      "Actual": "ERROR 1644 [45000]: MaSuatChieu, MaLoaiGhe va MaLoaiVe phai la so nguyen duong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F15 MaSuatChieu bang 0",
+      "Expected": "ERROR 1644: so nguyen duong",
+      "Actual": "ERROR 1644 [45000]: MaSuatChieu, MaLoaiGhe va MaLoaiVe phai la so nguyen duong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F16 MaLoaiGhe bang 0",
+      "Expected": "ERROR 1644: so nguyen duong",
+      "Actual": "ERROR 1644 [45000]: MaSuatChieu, MaLoaiGhe va MaLoaiVe phai la so nguyen duong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F17 MaLoaiVe bang 0",
+      "Expected": "ERROR 1644: so nguyen duong",
+      "Actual": "ERROR 1644 [45000]: MaSuatChieu, MaLoaiGhe va MaLoaiVe phai la so nguyen duong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F18 MaSuatChieu am",
+      "Expected": "ERROR 1644: so nguyen duong",
+      "Actual": "ERROR 1644 [45000]: MaSuatChieu, MaLoaiGhe va MaLoaiVe phai la so nguyen duong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F19 MaLoaiGhe am",
+      "Expected": "ERROR 1644: so nguyen duong",
+      "Actual": "ERROR 1644 [45000]: MaSuatChieu, MaLoaiGhe va MaLoaiVe phai la so nguyen duong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F20 MaLoaiVe am",
+      "Expected": "ERROR 1644: so nguyen duong",
+      "Actual": "ERROR 1644 [45000]: MaSuatChieu, MaLoaiGhe va MaLoaiVe phai la so nguyen duong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F21 Suat chieu khong ton tai",
+      "Expected": "ERROR 1644: Suat chieu khong ton tai",
+      "Actual": "ERROR 1644 [45000]: Suat chieu khong ton tai",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F22 Loai ghe khong ton tai",
+      "Expected": "ERROR 1644: Loai ghe khong ton tai",
+      "Actual": "ERROR 1644 [45000]: Loai ghe khong ton tai",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F23 Loai ve khong ton tai",
+      "Expected": "ERROR 1644: Loai ve khong ton tai",
+      "Actual": "ERROR 1644 [45000]: Loai ve khong ton tai",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F24 Truoc dau hieu luc mot giay",
+      "Expected": "ERROR 1644: Khong co quy tac",
+      "Actual": "ERROR 1644 [45000]: Khong co quy tac gia phu hop",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F25 Dung dau hieu luc",
+      "Expected": "Gia tri = 123000",
+      "Actual": "Gia tri = 123000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F26 Truoc bien chuyen gia mot giay",
+      "Expected": "Gia tri = 123000",
+      "Actual": "Gia tri = 123000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F27 Dung bien: lay gia moi",
+      "Expected": "Gia tri = 124000",
+      "Actual": "Gia tri = 124000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F28 Truoc cuoi hieu luc mot giay",
+      "Expected": "Gia tri = 124000",
+      "Actual": "Gia tri = 124000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F29 Dung cuoi hieu luc: het gia",
+      "Expected": "ERROR 1644: Khong co quy tac",
+      "Actual": "ERROR 1644 [45000]: Khong co quy tac gia phu hop",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F30 Khung gio 00:00",
+      "Expected": "Gia tri = 70000",
+      "Actual": "Gia tri = 70000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F31 Khung gio 11:59:59",
+      "Expected": "Gia tri = 70000",
+      "Actual": "Gia tri = 70000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F32 Khung gio 12:00",
+      "Expected": "Gia tri = 80000",
+      "Actual": "Gia tri = 80000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F33 Khung gio 17:59:59",
+      "Expected": "Gia tri = 80000",
+      "Actual": "Gia tri = 80000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F34 Khung gio 18:00",
+      "Expected": "Gia tri = 95000",
+      "Actual": "Gia tri = 95000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F35 Khung gio 23:59:59",
+      "Expected": "Gia tri = 95000",
+      "Actual": "Gia tri = 95000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F36 Lay gia lich su, khong dung NOW",
+      "Expected": "Gia tri = 90000",
+      "Actual": "Gia tri = 90000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F38 Gia nho nhat hop le",
+      "Expected": "Gia tri = 1",
+      "Actual": "Gia tri = 1",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F39 Gia toi da DECIMAL 12 chu so",
+      "Expected": "Gia tri = 999999999999",
+      "Actual": "Gia tri = 999999999999",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F40 Khoang trong khong lay gia cu hoac gia gan nhat",
+      "Expected": "ERROR 1644: Khong co quy tac",
+      "Actual": "ERROR 1644 [45000]: Khong co quy tac gia phu hop",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F41 Ghe doi khong nhan gia ghe thuong",
+      "Expected": "Gia tri = 220000",
+      "Actual": "Gia tri = 220000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F42 Suat huy theo quy uoc tra gia hien tai",
+      "Expected": "Gia tri = 95000",
+      "Actual": "Gia tri = 95000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F43 Goi lap lai function trong mot SELECT",
+      "Expected": "Gia tri = 245000",
+      "Actual": "Gia tri = 245000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F44 Doi gia bang quy tac",
+      "Expected": "Thanh cong",
+      "Actual": "Thanh cong",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F45 Tra gia phan anh thay doi du lieu",
+      "Expected": "Gia tri = 96000",
+      "Actual": "Gia tri = 96000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F46 Gia ve da ban khong bi sua theo bang gia",
+      "Expected": "Gia tri = 3",
+      "Actual": "Gia tri = 3",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F37 Nhieu quy tac: bao loi mo ho",
+      "Expected": "ERROR 1644: Co nhieu quy tac",
+      "Actual": "ERROR 1644 [45000]: Co nhieu quy tac gia phu hop; du lieu vi pham RB15",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F47 Hai quy tac cung gia van la mo ho",
+      "Expected": "ERROR 1644: Co nhieu quy tac",
+      "Actual": "ERROR 1644 [45000]: Co nhieu quy tac gia phu hop; du lieu vi pham RB15",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F48 Goi lai sau loi va chi con mot quy tac",
+      "Expected": "Gia tri = 95000",
+      "Actual": "Gia tri = 95000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "F49 Ba quy tac phu hop",
+      "Expected": "ERROR 1644: Co nhieu quy tac",
+      "Actual": "ERROR 1644 [45000]: Co nhieu quy tac gia phu hop; du lieu vi pham RB15",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "C01 Du lieu mau duoc khoi phuc",
+      "Expected": "Gia tri = 1",
+      "Actual": "Gia tri = 1",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "C02 Function van doc gia that",
+      "Expected": "Gia tri = 95000",
+      "Actual": "Gia tri = 95000",
+      "Result": "PASS"
+    },
+    {
+      "TestCase": "FULL ROW RESTORATION",
+      "Result": "PASS",
+      "Expected": "All rows restored in 5 related tables",
+      "Actual": true
+    },
+    {
+      "TestCase": "RACE INSERT REPEATABLE READ",
+      "Result": "PASS",
+      "Expected": "0 overlap pairs; reject conflicting writer (RB15 or retryable lock error)",
+      "Actual": {
+        "schedule": [
+          "B waited while A uncommitted",
+          "A committed",
+          "B error (1644, 'RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung')"
+        ],
+        "overlap_pairs": 0,
+        "rules_after_commits": [
+          [
+            36,
+            "2043-01-01 00:00:00",
+            "2043-02-01 00:00:00",
+            "100000"
+          ]
+        ]
+      }
+    },
+    {
+      "TestCase": "RACE INSERT EXPLICIT PK REPEATABLE READ",
+      "Result": "PASS",
+      "Expected": "0 overlap pairs; reject conflicting writer (RB15 or retryable lock error)",
+      "Actual": {
+        "schedule": [
+          "B waited while A uncommitted",
+          "A committed",
+          "B error (1644, 'RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung')"
+        ],
+        "overlap_pairs": 0,
+        "rules_after_commits": [
+          [
+            -16,
+            "2043-01-01 00:00:00",
+            "2043-02-01 00:00:00",
+            "100000"
+          ]
+        ]
+      }
+    },
+    {
+      "TestCase": "RACE UPDATE REPEATABLE READ",
+      "Result": "PASS",
+      "Expected": "0 overlap pairs; reject conflicting writer (RB15 or retryable lock error)",
+      "Actual": {
+        "schedule": [
+          "B waited while A uncommitted",
+          "A committed",
+          "B error (1644, 'RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung')"
+        ],
+        "overlap_pairs": 0,
+        "rules_after_commits": [
+          [
+            37,
+            "2043-01-01 00:00:00",
+            "2043-02-01 00:00:00",
+            "100000"
+          ],
+          [
+            38,
+            "2042-03-01 00:00:00",
+            "2042-04-01 00:00:00",
+            "100000"
+          ]
+        ]
+      }
+    },
+    {
+      "TestCase": "RACE INSERT READ COMMITTED",
+      "Result": "PASS",
+      "Expected": "0 overlap pairs; reject conflicting writer (RB15 or retryable lock error)",
+      "Actual": {
+        "schedule": [
+          "B waited while A uncommitted",
+          "A committed",
+          "B error (1644, 'RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung')"
+        ],
+        "overlap_pairs": 0,
+        "rules_after_commits": [
+          [
+            39,
+            "2043-01-01 00:00:00",
+            "2043-02-01 00:00:00",
+            "100000"
+          ]
+        ]
+      }
+    },
+    {
+      "TestCase": "RACE INSERT EXPLICIT PK READ COMMITTED",
+      "Result": "PASS",
+      "Expected": "0 overlap pairs; reject conflicting writer (RB15 or retryable lock error)",
+      "Actual": {
+        "schedule": [
+          "B waited while A uncommitted",
+          "A committed",
+          "B error (1644, 'RB15: Quy tac gia bi chong lan trong cung dieu kien ap dung')"
+        ],
+        "overlap_pairs": 0,
+        "rules_after_commits": [
+          [
+            -22,
+            "2043-01-01 00:00:00",
+            "2043-02-01 00:00:00",
+            "100000"
+          ]
+        ]
+      }
+    },
+    {
+      "TestCase": "RACE UPDATE READ COMMITTED",
+      "Result": "FAIL",
+      "Expected": "0 overlap pairs; reject conflicting writer (RB15 or retryable lock error)",
+      "Actual": {
+        "schedule": [
+          "B committed",
+          "A committed"
+        ],
+        "overlap_pairs": 1,
+        "rules_after_commits": [
+          [
+            40,
+            "2043-01-01 00:00:00",
+            "2043-02-01 00:00:00",
+            "100000"
+          ],
+          [
+            41,
+            "2043-01-01 00:00:00",
+            "2043-02-01 00:00:00",
+            "100000"
+          ]
+        ]
+      }
+    },
+    {
+      "TestCase": "RESTORATION AFTER CONCURRENCY",
+      "Result": "PASS",
+      "Expected": "All rows restored after concurrency tests",
+      "Actual": true
+    }
+  ]
+}

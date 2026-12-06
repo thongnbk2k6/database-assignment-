@@ -1,8 +1,6 @@
 -- =====================================================================
--- GỢI Ý THỦ TỤC THỐNG KÊ (Yêu cầu 2.3): THỐNG KÊ TỶ LỆ LẤP ĐẦY GHẾ
--- Phục vụ hiển thị dữ liệu thống kê cho Màn hình 3.3 (Cinema Admin)
--- Đã kiểm tra tương thích trên MySQL 8.0 với dữ liệu mẫu seed (02_seed.sql).
--- =====================================================================
+-- 2.3 (thủ tục 2)  THỐNG KÊ TỶ LỆ LẤP ĐẦY GHẾ THEO SUẤT CHIẾU  (MySQL 8.0)
+--      sp_ThongKeLapDayGhe
 --
 -- Bảng liên quan: SHOWTIME, MOVIE, SCREENING_ROOM, CINEMA, SHOWTIME_SEAT
 -- Đáp ứng yêu cầu 2.3: aggregate (COUNT/SUM), GROUP BY, HAVING, WHERE,

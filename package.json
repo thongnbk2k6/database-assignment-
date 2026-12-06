@@ -1,0 +1,18 @@
+{
+  "name": "cgv-cinema-admin",
+  "private": true,
+  "description": "Chạy toàn bộ project (MySQL + backend + frontend) từ thư mục gốc",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "postinstall": "npm --prefix backend install && npm --prefix frontend install",
+    "dev": "node scripts/db.mjs check && concurrently --kill-others --names be,fe --prefix-colors blue,magenta \"npm --prefix backend run dev\" \"npm --prefix frontend run dev -- --mode live\"",
+    "dev:mock": "npm --prefix frontend run dev",
+    "db:up": "docker compose up -d",
+    "db:reset": "node scripts/db.mjs reset",
+    "db:reload": "node scripts/db.mjs reload",
+    "db:check": "node scripts/db.mjs check"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

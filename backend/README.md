@@ -26,8 +26,6 @@ backend/
 │   └── utils/
 │       ├── AsyncHandler.js     # Bọc async/await tránh crash ứng dụng khi có lỗi
 │       └── SqlErrorMapper.js   # Bắt lỗi SQL nghiệp vụ (SIGNAL 45000 / code 1644) trả về HTTP 400 tiếng Việt
-├── scripts/
-│   └── InstallProcedures.ps1   # Script PowerShell nạp nhanh toàn bộ 7 file Procedure/Trigger/Function vào MySQL
 ├── .env.example                # File mẫu biến môi trường (PORT=4000, DB_HOST=localhost, DB_PORT=3306...)
 └── package.json
 ```
@@ -41,41 +39,30 @@ backend/
 
 ## 2. Hướng dẫn cài đặt & Khởi chạy
 
-### Bước 1: Khởi động CSDL MySQL
-Đảm bảo container MySQL đang chạy:
+**Cách nhanh nhất** là chạy từ thư mục gốc của repo (xem [README gốc](../README.md#1-cài-đặt-và-chạy-nhanh)):
 ```bash
-docker compose up -d
-```
-*(Nếu dùng MySQL cài trực tiếp trên máy, đảm bảo service MySQL đang chạy ở cổng 3306 và đã nạp `sql/01_schema.sql` cùng `sql/02_seed.sql`).*
-
-### Bước 2: Nạp các Stored Procedures & Functions
-Chạy script PowerShell để nạp toàn bộ thủ tục vào MySQL (chỉ cần chạy một lần nếu chưa nạp):
-```powershell
-cd backend
-powershell -File scripts/InstallProcedures.ps1
+npm run setup   # cài thư viện, tạo backend/.env, nạp database
+npm run dev     # chạy backend + frontend
 ```
 
-### Bước 3: Cài đặt thư viện & Cấu hình môi trường
-```bash
-cd backend
-npm install
-```
-
-Tạo file `.env` (copy từ `.env.example`):
-```env
-PORT=4000
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=root
-DB_NAME=cgv_db
-```
-
-### Bước 4: Chạy Backend
-Chạy ở chế độ phát triển (tự reload khi sửa code):
-```bash
-npm run dev
-```
+### Chạy riêng backend
+1. Bật MySQL: `npm run db:up` (Docker) hoặc bật service MySQL trên máy (Windows: `MySQL80`), cổng 3306.
+2. Tạo file `backend/.env` (copy từ `.env.example`), sửa `DB_PASSWORD` nếu MySQL của bạn dùng mật khẩu khác:
+   ```env
+   PORT=4000
+   DB_HOST=localhost
+   DB_PORT=3306
+   DB_USER=root
+   DB_PASSWORD=root
+   DB_NAME=cgv_db
+   ```
+3. Nạp database từ thư mục gốc: `npm run db:reset`. Sau khi sửa procedure/trigger/function trong `sql/`, dùng `npm run db:reload` để nạp lại mà không mất dữ liệu.
+4. Cài thư viện và chạy ở chế độ phát triển (tự reload khi sửa code):
+   ```bash
+   cd backend
+   npm install
+   npm run dev
+   ```
 
 Kiểm tra kết nối: mở trình duyệt hoặc gọi API:
 `GET http://localhost:4000/api/health` ➔ Trả về `{ "status": "UP", "db": "cgv_db", "version": "8.0.x" }`.
@@ -107,7 +94,6 @@ Kiểm tra kết nối: mở trình duyệt hoặc gọi API:
    - Backend hiện tại đang gọi `sp_ThongKeLapDayGhe` trong `sql/08_procedure_occupancy_stats.sql`.
    - Nếu Thông muốn bổ sung/thay đổi logic tính toán, Thông có thể sửa trực tiếp trong file SQL đó hoặc sửa trong `StatisticsRepository.js`.
 2. **Kiểm tra tích hợp với Frontend**:
-   - Khi Backend đang chạy ở port 4000, mở thư mục `frontend/`, sửa file `.env` thành `VITE_USE_MOCK=false`.
-   - Chạy `npm run dev` ở frontend và thử các thao tác: Thêm/Sửa/Xóa phim, Tra cứu suất chiếu và Xem bảng thống kê.
-   - Khi cần quay lại chế độ demo độc lập không cần backend, chỉ cần xóa file `frontend/.env` hoặc đặt `VITE_USE_MOCK=true`.
-3. **Chi tiết từng tham số request / response**: Tham khảo tài liệu đặc tả đầy đủ tại `handoff/BackendApiSpec.md`.
+   - Chạy `npm run dev` ở thư mục gốc (frontend tự gọi backend thật) và thử các thao tác: Thêm/Sửa/Xóa phim, Tra cứu suất chiếu và Xem bảng thống kê.
+   - Khi cần chế độ demo độc lập không cần backend, chạy `npm run dev:mock`.
+3. **Chi tiết từng tham số request / response**: Tham khảo tài liệu đặc tả đầy đủ tại `docs/BackendApiSpec.md`.
