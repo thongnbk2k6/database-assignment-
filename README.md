@@ -5,7 +5,7 @@ Phần giá vé (2.2.1, 2.4): [cài đặt, kiểm thử và giải thích](docs
 
 ```
 sql/01_schema.sql                  tạo database cgv_db + 27 bảng (PK, FK, UNIQUE, CHECK)
-sql/02_seed.sql                    mock data
+sql/02_seed.sql                    dữ liệu mẫu
 sql/03_procedures_movie.sql        procedure thêm/sửa/xóa phim (2.1)
 sql/04_triggers_room_capacity.sql  trigger sức chứa phòng (2.2.2)
 sql/05_triggers_price_rule.sql     trigger chống chồng lấn giá (2.2.1)
@@ -136,32 +136,32 @@ Vẫn có thể chạy riêng từng phần như trước: `cd backend && npm ru
 
 ---
 
-## 4. Khác với lược đồ trong report
+## 4. Khác với lược đồ BTL1
 
 | Bảng | Thay đổi | Lý do |
 |---|---|---|
-| ADMIN | thêm `CapQuyen` | report 1.2.2 có nhắc |
-| BOOKING | thêm `KenhBan`, `MaTKNhanVienLap` | feedback mục 6 |
-| TICKET | thêm `MaTKNhanVienSoat` | report 1.2.2: lưu nhân viên soát vé |
-| SHOWTIME_SEAT | FK `(MaSuatChieu, MaRap, SoPhong)` → SHOWTIME, `(MaDon, MaSuatChieu)` → BOOKING | RB4, feedback mục 1 |
-| TICKET | FK `(MaDon, MaSuatChieu)` → BOOKING | RB4, feedback mục 2 |
+| ADMIN | thêm `CapQuyen` | BTL1 mục 1.2.2: quản trị viên có cấp quyền |
+| BOOKING | thêm `KenhBan`, `MaTKNhanVienLap` | BTL1 mục 1.2.2: đơn tại quầy ghi nhân viên lập |
+| TICKET | thêm `MaTKNhanVienSoat` | BTL1 mục 1.2.2: lưu nhân viên soát vé |
+| SHOWTIME_SEAT | FK `(MaSuatChieu, MaRap, SoPhong)` → SHOWTIME, `(MaDon, MaSuatChieu)` → BOOKING | RB4 |
+| TICKET | FK `(MaDon, MaSuatChieu)` → BOOKING | RB4 |
 | CINEMA, STAFF | FK `(MaTKQuanLy, MaRap)` và `(MaTKGiamSat, MaRap)` → STAFF | RB13 (cùng rạp) |
 | PAYMENT | unique index: mỗi đơn tối đa 1 payment `THANH_CONG` | RB8 |
 
-Các ràng buộc cần trigger/procedure (RB1, RB2, RB3, RB5–7, RB10, RB12, RB15 chồng lấn, chu trình giám sát, disjoint của USER_ACCOUNT) để cho phần 2.
+RB15 (chống chồng lấn quy tắc giá) được hiện thực bằng trigger trong `sql/05_triggers_price_rule.sql`. Các ràng buộc cần trigger hoặc thủ tục ghi dữ liệu khác (RB1, RB2, RB3, RB5–7, RB10, RB12, chu trình giám sát, đặc biệt hóa rời nhau của USER_ACCOUNT) chưa được hiện thực; dữ liệu mẫu được soạn để thỏa các ràng buộc này.
 
 ---
 
-## 5. Mock data tóm tắt
+## 5. Dữ liệu mẫu tóm tắt
 
-- Tài khoản 1–2 admin, 3–10 staff, 11–20 customer; mật khẩu mẫu `123456` (lưu SHA-256).
-- 3 rạp, 5 phòng (có IMAX, 4DX), mỗi phòng 24 ghế (A,B thường · C VIP · D đôi).
+- Tài khoản 1–2 và 21–23 admin, 3–10 và 24–25 staff, 11–20 customer; mật khẩu mẫu `123456` (lưu SHA-256).
+- 5 rạp, 7 phòng (có IMAX, 4DX; rạp 4 và 5 mỗi rạp một phòng thường, chưa có suất chiếu), mỗi phòng 24 ghế (A,B thường · C VIP · D đôi).
 - 8 phim, 9 suất: suất 1–3 đã chiếu, 4–8 mở bán, 9 bị hủy. "Hiện tại" của data = 2026-11-06.
-- 11 đơn đủ các trường hợp: online/tại quầy, khách lẻ, dùng voucher, dùng điểm, thanh toán lỗi rồi thử lại, đang giữ ghế, hết hạn, bị hủy.
+- 14 đơn đủ các trường hợp: online/tại quầy, khách lẻ, dùng voucher, dùng điểm, thanh toán lỗi rồi thử lại, đang giữ ghế, hết hạn, bị hủy.
 - Tiền thanh toán = vé + bắp nước − voucher − điểm×1000, đã kiểm tra khớp với PAYMENT.
 
 ---
 
-## 6. Tài liệu Handoff & Đặc tả API
-- Xem chi tiết danh sách 11 API endpoints, cấu trúc request/response JSON và checklist task bàn giao tại: [`docs/BackendApiSpec.md`](docs/BackendApiSpec.md).
+## 6. Đặc tả API
+- Danh sách 11 API endpoint và cấu trúc request/response JSON: [`docs/BackendApiSpec.md`](docs/BackendApiSpec.md).
 - Thủ tục thống kê lấp đầy ghế: [`sql/08_procedure_occupancy_stats.sql`](sql/08_procedure_occupancy_stats.sql).

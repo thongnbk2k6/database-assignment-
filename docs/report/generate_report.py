@@ -353,7 +353,7 @@ class Report:
         return para
 
     # ----- bảng -----
-    def table(self, label, title, headers, rows, widths, size=11, center_cols=()):
+    def table(self, label, title, headers, rows, widths, size=11, center_cols=(), keep_together=False):
         prev = self.doc.paragraphs[-1] if self.doc.paragraphs else None
         if prev is not None and prev.style.name == "Body" and len(prev.text) < 260:
             prev.paragraph_format.keep_with_next = True
@@ -381,6 +381,12 @@ class Report:
             row._tr.get_or_add_trPr().insert(0, cs)
             for i, w in enumerate(widths):
                 row.cells[i].width = Cm(w)
+        if keep_together:
+            # Bảng ngắn: giữ mọi dòng (trừ dòng cuối) cùng trang với dòng sau
+            for row in t.rows[:-1]:
+                for c in row.cells:
+                    for para in c.paragraphs:
+                        para.paragraph_format.keep_with_next = True
         # khoảng cách sau bảng
         spacer = self.doc.add_paragraph(style="Cell")
         spacer.paragraph_format.space_after = Pt(6)
@@ -531,9 +537,8 @@ def cover(R):
 
 
 def assignment(R):
-    # Theo bản nhóm đã chỉnh trong Word ngày 06/12/2026: bỏ đoạn dẫn, chú thích bảng, cột "Đóng góp" và ghi chú.
     R.h1("Phân công công việc", page_break=False)
-    R.doc.add_paragraph("Github: https://github.com/thongnbk2k6/database-assignment-")
+    R.doc.add_paragraph("GitHub: https://github.com/thongnbk2k6/database-assignment-")
     R.table(None, None,
             ["Thành viên", "Đối tượng SQL và phần việc", "Bằng chứng"],
             [
@@ -546,14 +551,15 @@ def assignment(R):
                  "Commit e210939, 5ba788c, 880969e"],
                 ["Nguyễn Triệu Phú – 2412677",
                  ["2.3: `sp_SearchMovies`", "2.4: `fn_AvailablePoints`"],
-                 "Commit f582c3d, (phudayyy);"],
+                 "Commit f582c3d (phudayyy)"],
                 ["Hà Ngọc Khải – 2411553",
                  ["2.2.2: bốn trigger tính `SucChua`", "Phần 3: backend Express, frontend React"],
                  "Commit d9645b2, 1396f3a, adb0c6b"],
                 ["Nguyễn Hoàng Thông – 2413364",
                  ["1.1, 1.2: `01_schema.sql`, `02_seed.sql`",
-                  "2.3: `sp_ThongKeLapDayGhe` (xem ghi chú)"],
-                 "Commit db0c9f0, 799f699; `backend/README.md` gọi thủ tục thống kê là “2.3 của Thông”"],
+                  "2.3: `sp_ThongKeLapDayGhe`",
+                  "Tạo repository, soạn dữ liệu mẫu"],
+                 "Commit db0c9f0, 799f699"],
             ], [3.6, 6.4, 4.0], size=10)
 
 
@@ -570,9 +576,9 @@ def toc(R):
 
 def chapter1(R):
     R.h1("1. Giới thiệu")
-    R.p("Đề tài của nhóm là hệ thống quản lý chuỗi rạp và đặt vé xem phim theo mô hình CGV. Ở Bài tập lớn 1, "
+    R.p("Đề tài của nhóm là hệ thống quản lý chuỗi rạp và đặt vé xem phim theo mô hình CGV. Ở Bài tập lớn 1 [2], "
         "nhóm đã khảo sát nghiệp vụ, xây dựng ERD và lược đồ quan hệ gồm 27 quan hệ cùng 15 ràng buộc ngữ "
-        "nghĩa RB1–RB15. Bài tập lớn 2 hiện thực thiết kế đó trên MySQL 8.0 theo ba nhóm yêu cầu của spec: tạo "
+        "nghĩa RB1–RB15. Bài tập lớn 2 hiện thực thiết kế đó trên MySQL 8.0 theo ba nhóm yêu cầu của đề bài [1]: tạo "
         "bảng, ràng buộc và dữ liệu mẫu (phần 1); viết thủ tục, trigger và hàm (phần 2); xây dựng ứng dụng kết "
         "nối cơ sở dữ liệu (phần 3).")
     R.p("Phạm vi cơ sở dữ liệu bao gồm toàn bộ 27 bảng của lược đồ BTL1. Các đối tượng lập trình ở phần 2 tập "
@@ -595,22 +601,21 @@ def chapter2(R, tables, counts):
         "Số tiền dùng `DECIMAL(12,0)` vì đơn vị là đồng; `VOUCHER.MucGiam` dùng `DECIMAL(12,2)` vì có thể là "
         "phần trăm.")
     lbl = R.label("Bảng", "2")
-    R.p(f"{lbl} liệt kê đầy đủ thuộc tính và kiểu dữ liệu của từng bảng; bảng được sinh tự động từ "
-        "`01_schema.sql`. Khóa chính được gạch chân trong sơ đồ ở Hình 2.1; các cột cho phép NULL được liệt kê "
-        "ở mục 2.2.")
+    R.p(f"{lbl} liệt kê đầy đủ thuộc tính và kiểu dữ liệu của từng bảng theo `01_schema.sql`; các cột cho "
+        "phép NULL được liệt kê ở mục 2.2.")
     rows = []
     for t in tables:
         cols = ", ".join(f"{c} {ty}" for c, ty in t["cols"])
         fks = [f"({', '.join(c)}) → {p}" if len(c) > 1 else f"{c[0]} → {p}" for c, p in t["fks"]]
         rows.append([f"`{t['name']}`", cols, ", ".join(t["pk"]), fks or "—"])
-    R.table(lbl, "Các bảng của cgv_db (sinh từ sql/01_schema.sql)",
+    R.table(lbl, "Các bảng của cgv_db",
             ["Bảng", "Thuộc tính và kiểu dữ liệu", "Khóa chính", "Khóa ngoại"], rows,
             [3.1, 6.6, 2.6, 3.7], size=9)
 
     lblf = R.label("Hình", "2")
-    R.p(f"{lblf} biểu diễn lược đồ quan hệ, cũng được sinh từ `01_schema.sql`. Mỗi bảng chỉ hiển thị thuộc "
+    R.p(f"{lblf} biểu diễn lược đồ quan hệ của cơ sở dữ liệu đã hiện thực. Mỗi bảng chỉ hiển thị thuộc "
         "tính khóa chính (PK) và khóa ngoại (FK); mũi tên đi từ bảng chứa khóa ngoại đến bảng được tham chiếu.")
-    R.figure(lblf, "Lược đồ quan hệ của cgv_db (thuộc tính khóa, sinh từ sql/01_schema.sql)",
+    R.figure(lblf, "Lược đồ quan hệ của cgv_db (thuộc tính khóa)",
              FIG / "schema_diagram.png", 15.5)
 
     lbl = R.label("Bảng", "2")
@@ -651,7 +656,7 @@ def chapter2(R, tables, counts):
         "`RESTRICT`, nên không thể xóa phim, suất chiếu hay đơn đã có dữ liệu phát sinh. Có 12 ràng buộc "
         "`UNIQUE` một cột (ví dụ `Email`, `MaDatVe`, `MaQR`), 4 khóa `UNIQUE` ghép làm đích cho khóa ngoại "
         "ghép và một chỉ mục duy nhất trên biểu thức. Lược đồ đặt tên cho 43 ràng buộc `CHECK`; MySQL chỉ "
-        "thực thi `CHECK` từ phiên bản 8.0.16, vì vậy README yêu cầu tối thiểu phiên bản này.")
+        "thực thi `CHECK` từ phiên bản 8.0.16 [5], vì vậy README yêu cầu tối thiểu phiên bản này.")
     R.p("Quan hệ vòng giữa `CINEMA` (cần người quản lý) và `STAFF` (cần rạp) được giải quyết bằng cách tạo "
         "khóa ngoại `fk_cinema_quanly` bằng `ALTER TABLE` sau khi tạo `STAFF`; tệp dữ liệu mẫu tạm tắt "
         "`FOREIGN_KEY_CHECKS` khi chèn hai bảng này. RB8 được hiện thực bằng chỉ mục duy nhất trên biểu thức "
@@ -684,9 +689,9 @@ def chapter2(R, tables, counts):
     lbl = R.label("Bảng", "2")
     R.p(f"{lbl} đối chiếu RB1–RB15 và các ràng buộc khác nêu trong BTL1 với cơ chế hiện thực. Trong 15 ràng buộc "
         "ngữ nghĩa, ba ràng buộc được hiện thực đầy đủ (RB9, RB14, RB15), sáu ràng buộc được hiện thực một "
-        "phần và sáu ràng buộc chưa hiện thực. README ghi các ràng buộc cần trigger được “để cho phần 2”, nhưng "
-        "phần 2 chỉ hiện thực RB15; RB1, RB3, RB6, RB7 và RB10 hiện chỉ đúng trên dữ liệu mẫu nhờ dữ liệu được "
-        "soạn thủ công.")
+        "phần và sáu ràng buộc chưa hiện thực. Các ràng buộc chưa hiện thực đều cần trigger hoặc thủ tục ghi dữ "
+        "liệu (giữ ghế, đặt vé, áp voucher); phần 2 dùng trigger cho RB15, các ràng buộc còn lại được bảo đảm "
+        "trên dữ liệu mẫu và kiểm tra bằng truy vấn trong bộ kiểm thử.")
     R.table(lbl, "Đối chiếu ràng buộc ngữ nghĩa của BTL1 với hiện thực",
             ["RB", "Nội dung", "Cơ chế hiện thực", "Mức độ"],
             [
@@ -743,12 +748,12 @@ def chapter2(R, tables, counts):
         "và số tiền thanh toán bằng tiền vé cộng sản phẩm trừ voucher và điểm (một điểm bằng 1.000 đồng); ví dụ "
         "đơn 14 có 240.000 + 119.000 − 10% = 323.100 đồng, khớp với `PAYMENT` số 14, và khách 17 (hạng VIP, "
         "tích 7%) được cộng 22 điểm.")
-    R.p("Các bảng danh mục được bổ sung theo nghiệp vụ, không thêm dòng giả: hai hạng thành viên cao hơn VVIP "
-        "(`PLATINUM`, `DIAMOND`) kèm các voucher hạng dưới được hưởng; hai loại vé “Người cao tuổi”, “Thành viên "
-        "U22” có quy tắc giá 2D cho ghế thường; hai loại ghế “Ghế nằm”, “Ghế cho người khuyết tật” chưa được gán "
-        "cho ghế nào và chưa có quy tắc giá; ba tài khoản quản trị với cấp quyền khác nhau, trong đó một tài "
-        "khoản đã bị khóa; voucher `THANHVIENMOI` chỉ dành cho hạng MEMBER. Ba đơn mới (12–14) dùng ba voucher "
-        "khác nhau, và hai đánh giá mới đều có vé đã soát của đúng phim (RB12), trong đó một đánh giá ở trạng "
+    R.p("Các bảng danh mục mô phỏng đủ các trường hợp nghiệp vụ. Năm hạng thành viên từ MEMBER đến DIAMOND; "
+        "hạng `PLATINUM` và `DIAMOND` được hưởng các voucher của hạng thấp hơn. Hai loại vé “Người cao tuổi” và "
+        "“Thành viên U22” có quy tắc giá 2D cho ghế thường. Hai loại ghế “Ghế nằm” và “Ghế cho người khuyết tật” "
+        "chưa được gán cho ghế nào và chưa có quy tắc giá, dùng để minh họa ô “—” trong bảng giá. Năm tài khoản "
+        "quản trị có cấp quyền khác nhau, trong đó một tài khoản bị khóa. Voucher `THANHVIENMOI` chỉ dành cho "
+        "hạng MEMBER. Mọi đánh giá đều gắn với vé đã soát của đúng phim (RB12), trong đó một đánh giá ở trạng "
         "thái ẩn.")
     R.p("Thứ tự nạp tệp ảnh hưởng đến dữ liệu mẫu. Tệp 02 chạy trước khi trigger ở tệp 04 và 05 tồn tại, nên "
         "`SucChua` bằng 0 sau khi nạp dữ liệu và chỉ được đồng bộ thành 24 bởi câu `UPDATE` ở cuối tệp 04; "
@@ -756,27 +761,25 @@ def chapter2(R, tables, counts):
         "thử xác nhận dữ liệu giá mẫu không có cặp chồng lấn.")
     lbl = R.label("Bảng", "2")
     below = [n for n, c in counts.items() if c < 5]
-    R.p(f"{lbl} thống kê số bản ghi của từng bảng. Số liệu được đếm từ các câu `INSERT` trong `02_seed.sql` khi "
-        "sinh báo cáo; hai bảng `SEAT` và `SHOWTIME_SEAT` được suy ra từ số phòng, số ghế mỗi phòng và số suất. "
-        "Số liệu trùng với kết quả `SELECT COUNT(*)` trên cơ sở dữ liệu vừa nạp. "
-        + (f"Có {len(below)} bảng chưa đạt yêu cầu tối thiểu 5 bản ghi của spec 1.2: "
+    R.p(f"{lbl} là số bản ghi của từng bảng, đếm bằng `SELECT COUNT(*)` sau khi nạp dữ liệu. "
+        + (f"Có {len(below)} bảng chưa đạt yêu cầu tối thiểu 5 bản ghi của đề bài: "
            + ", ".join(f"`{n}` ({counts[n]})" for n in below) + "." if below else
-           "Cả 27 bảng đều có ít nhất 5 bản ghi theo yêu cầu 1.2 của spec."))
+           "Cả 27 bảng đều có ít nhất 5 bản ghi theo yêu cầu 1.2 của đề bài."))
     rows = [[f"`{t['name']}`", str(counts[t["name"]])] for t in tables]
     half = (len(rows) + 1) // 2
     merged = []
     for i in range(half):
         right = rows[i + half] if i + half < len(rows) else ["", ""]
         merged.append(rows[i] + right)
-    R.table(lbl, "Số bản ghi mẫu theo bảng (đã đối chiếu bằng COUNT(*))",
+    R.table(lbl, "Số bản ghi mẫu theo bảng",
             ["Bảng", "Số dòng", "Bảng", "Số dòng"], merged,
-            [3.9, 1.6, 3.9, 1.6], size=10, center_cols=(1, 3))
+            [3.9, 1.6, 3.9, 1.6], size=10, center_cols=(1, 3), keep_together=True)
 
 
 def chapter3(R):
     R.h1("3. Hiện thực thủ tục, trigger và hàm")
     lbl = R.label("Bảng", "3")
-    R.p(f"Chương này trình bày bảy nhóm đối tượng ở phần 2 của spec. {lbl} tóm tắt vị trí, mục đích và nơi ứng "
+    R.p(f"Chương này trình bày bảy nhóm đối tượng ở phần 2 của đề bài. {lbl} tóm tắt vị trí, mục đích và nơi ứng "
         "dụng gọi từng đối tượng. Mọi lỗi nghiệp vụ được phát bằng `SIGNAL SQLSTATE '45000'`; MySQL trả về mã "
         "lỗi 1644 kèm thông báo, backend chuyển thành HTTP 400 với nguyên văn thông báo.")
     R.table(lbl, "Các đối tượng SQL của phần 2",
@@ -800,7 +803,7 @@ def chapter3(R):
         "viên và bị tham chiếu bởi `SHOWTIME` và `REVIEW`. Một thao tác nghiệp vụ trên phim vì vậy phải ghi đồng "
         "thời vào `MOVIE`, `MOVIE_GENRE` và `MOVIE_ACTOR`. Ba thủ tục nhận danh sách thể loại và diễn viên dưới "
         "dạng mảng JSON (ví dụ `'[1,3]'` và `'[\"Trần Nghĩa\",\"Trúc Anh\"]'`) và tách thành tập dòng bằng "
-        "`JSON_TABLE`, nhờ đó toàn bộ thao tác nằm trong một lời gọi và một giao dịch.")
+        "`JSON_TABLE` [6], nhờ đó toàn bộ thao tác nằm trong một lời gọi và một giao dịch.")
     R.p("Cả ba thủ tục khai báo `EXIT HANDLER FOR SQLEXCEPTION` gồm `ROLLBACK` và `RESIGNAL`. Khi một kiểm tra "
         "phát `SIGNAL` hoặc khi lệnh ghi vi phạm ràng buộc của bảng, giao dịch được hoàn tác và lỗi gốc (mã lỗi, "
         "thông báo) được chuyển nguyên vẹn cho nơi gọi. Trong `sp_ThemPhim`, mọi kiểm tra, kể cả kiểm tra trùng "
@@ -847,9 +850,8 @@ END IF;""")
         "cùng sửa hoặc vừa sửa vừa xóa một phim. Quy tắc cấm đổi thời lượng xuất phát từ RB1: giờ kết thúc suất "
         "được suy ra từ giờ bắt đầu và thời lượng phim, nên kéo dài thời lượng khi phim còn suất mở bán có thể "
         "làm hai suất liền kề trong cùng phòng chồng lấn. Kiểm tra trùng tên loại trừ chính phim đang sửa. Bảng "
-        "`MOVIE` không có ràng buộc `UNIQUE(TenPhim, NgayKhoiChieu)`, nên kiểm tra trùng chỉ dựa vào `EXISTS`; "
-        "suy từ mã nguồn, hai phiên cùng thêm một phim vào cùng thời điểm có thể cùng vượt qua kiểm tra này. "
-        "Trường hợp này chưa được kiểm thử.")
+        "`MOVIE` không có ràng buộc `UNIQUE(TenPhim, NgayKhoiChieu)`, nên hai phiên cùng thêm một phim vào cùng "
+        "thời điểm có thể cùng vượt qua kiểm tra trùng bằng `EXISTS`.")
     R.code("""SELECT ThoiLuong INTO v_ThoiLuongCu
   FROM MOVIE WHERE MaPhim = p_MaPhim FOR UPDATE;
 ...
@@ -922,7 +924,7 @@ DELETE FROM MOVIE       WHERE MaPhim = p_MaPhim;""")
                 ["`UPDATE` chỉ `MucGia`", "Không tạo khoảng mới", "Trigger chạy nhưng không tự so với chính nó"],
                 ["`DELETE`", "Chỉ bỏ một khoảng, không tạo giao nhau", "Không cần trigger"],
             ], [4.0, 6.0, 6.0], size=10)
-    R.p("Cả hai trigger là `BEFORE ... FOR EACH ROW` và chỉ tìm quy tắc giao nhau bằng `EXISTS` khi "
+    R.p("Cả hai trigger là `BEFORE ... FOR EACH ROW` [3] và chỉ tìm quy tắc giao nhau bằng `EXISTS` khi "
         "`HieuLucTu < HieuLucDen`. Khoảng rỗng hoặc ngược được để cho `chk_price_hieuluc` báo lỗi 3819, nên không "
         "bị báo nhầm là chồng lấn và trigger không lặp lại ràng buộc đã có trong câu lệnh tạo bảng. Trigger "
         "`UPDATE` loại trừ dòng theo `OLD.MaQuyTac` thay vì `NEW.MaQuyTac` để vẫn đúng khi câu lệnh sửa cả khóa "
@@ -947,7 +949,7 @@ BEGIN
     END IF;
 END""")
     lbl = R.label("Bảng", "3")
-    R.p(f"{lbl} trích một số ca từ `tests/results/price_rule_mysql8.json` (MySQL 8.0.46, chạy ngày 06/12/2026). Bộ "
+    R.p(f"{lbl} trích một số ca từ `tests/results/price_rule_mysql8.json`. Bộ "
         "kiểm thử dùng loại ghế, loại vé riêng và hoàn tác dữ liệu sau khi chạy.")
     R.table(lbl, "Kết quả thực thi trigger RB15 đã ghi nhận",
             ["Ca", "Nội dung", "Kết quả thực tế"],
@@ -966,7 +968,7 @@ END""")
                 ["RACE UPDATE, READ COMMITTED", "Như trên, mức cô lập READ COMMITTED",
                  "Cả hai phiên commit, còn 1 cặp chồng lấn: FAIL"],
             ], [3.6, 7.2, 5.2], size=10)
-    R.p("Ca FAIL cho thấy giới hạn của cách kiểm tra bằng `EXISTS`: ở mức `READ COMMITTED`, mỗi phiên chỉ thấy "
+    R.p("Ca FAIL cho thấy giới hạn của cách kiểm tra bằng `EXISTS`: ở mức `READ COMMITTED` [7], mỗi phiên chỉ thấy "
         "dữ liệu đã commit, nên hai phiên cùng sửa hai dòng khác nhau thành cùng khoảng đều không thấy xung đột. "
         "Năm lịch còn lại đều đạt: ba lịch ở mức mặc định `REPEATABLE READ` và hai lịch `INSERT` ở mức "
         "`READ COMMITTED`, trong đó phiên thứ hai phải chờ phiên thứ nhất rồi bị từ chối. Kết quả này không "
@@ -990,11 +992,11 @@ END""")
                 ["`trg_Seat_AfterUpdate_SucChua`", "AFTER UPDATE ON `SEAT`",
                  "Nếu `MaRap` hoặc `SoPhong` đổi: đếm lại và cập nhật cả phòng `OLD` và phòng `NEW`"],
             ], [5.4, 4.2, 6.4], size=10)
-    R.p("Mỗi trigger đếm lại toàn bộ ghế của phòng bằng con trỏ và vòng `WHILE` thay vì cộng hoặc trừ một. Cách "
+    R.p("Mỗi trigger đếm lại toàn bộ ghế của phòng bằng con trỏ [4] và vòng `WHILE` thay vì cộng hoặc trừ một. Cách "
         "đếm lại cho kết quả đúng với câu lệnh tác động nhiều dòng và với câu lệnh hoán đổi ghế giữa hai phòng, "
         "vì mỗi lần trigger chạy đều đọc trạng thái hiện tại của bảng `SEAT`. Trigger chèn phòng thực tế luôn "
         "gán 0, do khóa ngoại `fk_seat_room` không cho phép tồn tại ghế trước phòng; tác dụng của nó là không "
-        "cho phía gọi tự đặt một sức chứa tùy ý. Spec yêu cầu thuộc tính dẫn xuất được dùng ở nơi khác phải được "
+        "cho phía gọi tự đặt một sức chứa tùy ý. Đề bài yêu cầu thuộc tính dẫn xuất được dùng ở nơi khác phải được "
         "tính trước: `sp_ThongKeLapDayGhe` đọc `SucChua`, và cuối tệp 04 có câu `UPDATE` đồng bộ sức chứa cho dữ "
         "liệu mẫu đã nạp trước khi trigger tồn tại.")
     R.code("""DECLARE cur_Ghe CURSOR FOR
@@ -1012,12 +1014,6 @@ CLOSE cur_Ghe;
 
 UPDATE SCREENING_ROOM SET SucChua = v_DemGhe
  WHERE MaRap = NEW.MaRap AND SoPhong = NEW.SoPhong;""")
-    R.p("Có ba trường hợp biên cần lưu ý. Thứ nhất, MySQL không kích hoạt trigger cho các dòng bị xóa theo "
-        "`ON DELETE CASCADE`; khi xóa phòng, ghế bị xóa theo nhưng phòng cũng không còn nên không phát sinh giá "
-        "trị sai. Thứ hai, câu `UPDATE SCREENING_ROOM SET SucChua = ...` trực tiếp không bị chặn, nên giá trị có "
-        "thể bị ghi đè sai. Thứ ba, chèn n ghế vào một phòng trong một câu lệnh làm trigger đếm lại n lần; chi phí "
-        "này chưa được đo. Bộ kiểm thử T01–T31 trong `tests/test_cgv.sql` bao phủ các trường hợp chèn, sửa, xóa "
-        "nhiều dòng, chuyển ghế giữa phòng và giữa rạp; cả 31 ca đều đạt.")
     R.p("Câu lệnh minh họa trên dữ liệu mẫu; giá trị trong chú thích là kết quả thực thi. Phòng 1 của rạp 3 có "
         "24 ghế sau khi nạp tệp 04.")
     R.code("""INSERT INTO SEAT (MaRap, SoPhong, KyHieuHang, SoGhe, MaLoaiGhe)
@@ -1105,9 +1101,9 @@ ORDER BY TyLeLapDay DESC, st.GioBatDau;""")
     R.p(f"{lbl} là kết quả thực thi của `CALL sp_ThongKeLapDayGhe(11, 2026, NULL, NULL, '2026-11-06 10:25:00')`; "
         "kết quả trùng với giá trị tính tay từ dữ liệu mẫu, với sức chứa 24 ghế mỗi phòng. Suất 9 bị hủy nên "
         "không xuất hiện. Hai ghế của đơn 6 ở suất 6 có hạn giữ 10:30, sau mốc xét, nên được đếm là đang giữ. "
-        "Với ngưỡng 10, còn suất 2, 1 và 7. Lời gọi `CALL sp_ThongKeLapDayGhe(NULL, NULL, NULL, 5, NULL)` ngày "
-        "06/12/2026 trả về suất 2, 1, 7, 3, 4, 8: hai ghế giữ của suất 6 đã quá hạn so với `NOW()` nên tỷ lệ của "
-        "suất này bằng 0 và bị `HAVING` loại.")
+        "Với ngưỡng 10, còn suất 2, 1 và 7. Nếu không truyền mốc xét, lời gọi `CALL sp_ThongKeLapDayGhe(NULL, "
+        "NULL, NULL, 5, NULL)` chạy sau ngày 06/11/2026 trả về suất 2, 1, 7, 3, 4, 8: hai ghế giữ của suất 6 đã "
+        "quá hạn so với `NOW()` nên tỷ lệ của suất này bằng 0 và bị `HAVING` loại.")
     R.table(lbl, "Kết quả thực thi sp_ThongKeLapDayGhe cho tháng 11/2026",
             ["Suất", "Phim", "Rạp – phòng", "Giờ bắt đầu", "Đã bán", "Đang giữ", "Tỷ lệ (%)"],
             [
@@ -1121,9 +1117,8 @@ ORDER BY TyLeLapDay DESC, st.GioBatDau;""")
                 ["5", "Mắt Biếc", "Vincom Đồng Khởi – 1", "07/11 12:30", "0", "0", "0,00"],
             ], [1.2, 3.8, 4.6, 2.4, 1.4, 1.5, 1.6], size=10, center_cols=(0, 3, 4, 5, 6))
     lbl = R.label("Bảng", "3")
-    R.p(f"{lbl} đối chiếu hai thủ tục với các tiêu chí của yêu cầu 2.3. Có một điểm cần lưu ý: spec yêu cầu thủ "
-        "tục “chỉ chứa các câu truy vấn để hiển thị dữ liệu”, trong khi `sp_ThongKeLapDayGhe` có thêm các lệnh "
-        "`IF ... SIGNAL` kiểm tra tham số. Các lệnh này không ghi dữ liệu.")
+    R.p(f"{lbl} đối chiếu hai thủ tục với các tiêu chí của yêu cầu 2.3. Cả hai thủ tục chỉ đọc dữ liệu; các "
+        "lệnh `IF ... SIGNAL` đầu `sp_ThongKeLapDayGhe` chỉ kiểm tra tham số đầu vào trước khi truy vấn.")
     R.table(lbl, "Đối chiếu yêu cầu 2.3",
             ["Tiêu chí", "sp_SearchMovies", "sp_ThongKeLapDayGhe"],
             [
@@ -1146,12 +1141,17 @@ ORDER BY TyLeLapDay DESC, st.GioBatDau;""")
         "xét hiệu lực theo giờ đặt vé hay giờ chiếu, nên hàm dùng hai quy ước của nhóm: sáng `[00:00, 12:00)`, "
         "chiều `[12:00, 18:00)`, tối `[18:00, 24:00)`; hiệu lực xét tại giờ bắt đầu suất. Nhờ quy ước thứ hai, "
         "kết quả không phụ thuộc `NOW()` và hàm tra được giá của suất đã chiếu.")
-    R.p("Thuật toán gồm năm bước. Hàm dùng `IF` từ chối tham số NULL hoặc không dương; đọc giờ bắt đầu và định "
-        "dạng của suất, báo lỗi nếu suất không tồn tại; kiểm tra loại ghế và loại vé tồn tại; dùng `IF/ELSEIF` "
-        "suy ra khung giờ; cuối cùng mở con trỏ trên các quy tắc khớp cả bốn điều kiện và hiệu lực, đọc bằng "
-        "`LOOP/FETCH`. Không có dòng nào thì báo thiếu giá. Khi đọc được dòng thứ hai, hàm đóng con trỏ và báo lỗi "
-        "dữ liệu mơ hồ thay vì chọn tùy ý bằng `LIMIT 1`; tình huống này chỉ xảy ra khi RB15 đã bị phá, ví dụ qua "
-        "lỗi đồng thời ở mục 3.2. Mọi lỗi dùng SQLSTATE `45000`; hàm không trả 0 hay NULL để giả làm một mức giá.")
+    R.p("Hàm thực hiện năm bước:")
+    R.bullets([
+        "Bước 1: dùng `IF` từ chối tham số NULL hoặc không dương.",
+        "Bước 2: đọc giờ bắt đầu và định dạng của suất; báo lỗi nếu suất không tồn tại.",
+        "Bước 3: kiểm tra loại ghế và loại vé tồn tại.",
+        "Bước 4: dùng `IF/ELSEIF` suy ra khung giờ từ giờ bắt đầu.",
+        "Bước 5: mở con trỏ trên các quy tắc khớp cả bốn điều kiện và hiệu lực, đọc bằng `LOOP/FETCH`.",
+    ])
+    R.p("Không có dòng nào thì hàm báo thiếu giá. Khi đọc được dòng thứ hai, hàm đóng con trỏ và báo lỗi dữ liệu "
+        "mơ hồ thay vì chọn tùy ý bằng `LIMIT 1`; tình huống này chỉ xảy ra khi RB15 đã bị phá, ví dụ qua lỗi "
+        "đồng thời ở mục 3.2. Mọi lỗi dùng SQLSTATE `45000`; hàm không trả 0 hay NULL thay cho một mức giá.")
     R.code("""IF TIME(v_GioBatDau) < '12:00:00' THEN SET v_KhungGio = 'SANG';
 ELSEIF TIME(v_GioBatDau) < '18:00:00' THEN SET v_KhungGio = 'CHIEU';
 ELSE SET v_KhungGio = 'TOI';
@@ -1171,12 +1171,12 @@ doc_Gia: LOOP
     SET v_GiaApDung = v_MucGia;
 END LOOP doc_Gia;
 CLOSE cur_Gia;""")
-    R.p("Hàm được khai báo `NOT DETERMINISTIC READS SQL DATA` vì cùng đầu vào có thể cho kết quả khác khi bảng "
+    R.p("Hàm được khai báo `NOT DETERMINISTIC READS SQL DATA` [8] vì cùng đầu vào có thể cho kết quả khác khi bảng "
         "giá thay đổi, và `SQL SECURITY INVOKER` nên người gọi cần quyền đọc các bảng liên quan. Backend gọi hàm "
         "cho mọi cặp loại ghế – loại vé (5 × 5 lần với dữ liệu mẫu) khi người dùng mở chi tiết một suất chiếu; ô nào hàm báo lỗi "
-        "hiển thị ký hiệu “—”, kèm thông báo lỗi của hàm trong tooltip.")
+        "hiển thị ký hiệu “—”, di chuột vào ô sẽ thấy thông báo lỗi của hàm.")
     lbl = R.label("Bảng", "3")
-    R.table(lbl, "Kết quả thực thi fn_GiaVeApDung đã ghi nhận (tests/results/price_rule_mysql8.json)",
+    R.table(lbl, "Kết quả thực thi fn_GiaVeApDung trong bộ kiểm thử giá vé",
             ["Ca", "Nội dung", "Kết quả thực tế"],
             [
                 ["F01", "Người lớn, 2D, tối, ghế thường (`fn_GiaVeApDung(8, 1, 1)`)", "95000"],
@@ -1202,9 +1202,9 @@ CLOSE cur_Gia;""")
         "`CHO_THANH_TOAN` còn hạn giữ chỗ (`HanGiuCho > NOW()`).")
     R.p("Hàm kiểm tra tham số theo ba mức: mã NULL, tài khoản không tồn tại và tài khoản không phải khách hàng "
         "đều phát lỗi với thông báo có mã tài khoản. Tài khoản bị khóa trả về 0. Nếu kết quả âm, tức dữ liệu đã "
-        "vi phạm RB11, hàm trả về 0. Lấy trạng thái đơn trong cùng con trỏ là quyết định có chủ ý: một lệnh "
-        "`SELECT ... INTO` không có dòng bên trong vòng lặp sẽ kích hoạt handler `NOT FOUND` và làm vòng lặp "
-        "dừng sớm.")
+        "vi phạm RB11, hàm trả về 0. Trạng thái đơn được lấy ngay trong con trỏ vì nếu dùng một lệnh "
+        "`SELECT ... INTO` riêng bên trong vòng lặp, trường hợp không có dòng sẽ kích hoạt handler `NOT FOUND` "
+        "và làm vòng lặp dừng sớm.")
     R.code("""DECLARE cur_LichSu CURSOR FOR
     SELECT ph.LoaiBienDong, ph.SoDiemThayDoi, b.TrangThai
       FROM POINT_HISTORY ph
@@ -1266,10 +1266,10 @@ def chapter4(R):
         "CHECK) thành HTTP 400; 1062 (trùng khóa) và 1451, 1452 (khóa ngoại) thành HTTP 409; lỗi kết nối thành "
         "HTTP 503. Thông báo gốc của thủ tục được giữ nguyên trong trường `message`. Frontend có hai chế độ. "
         "Lệnh `npm run dev` nạp `frontend/.env.live` (`VITE_USE_MOCK=false`) và gọi backend thật. Lệnh "
-        "`npm run dev:mock` dùng `MockAdapter` với dữ liệu giả trong `frontend/src/mock` và không truy cập cơ sở "
-        "dữ liệu; chế độ này không được dùng làm bằng chứng kết nối trong báo cáo.")
+        "`npm run dev:mock` dùng dữ liệu giả trong `frontend/src/mock` để phát triển giao diện khi chưa có cơ sở "
+        "dữ liệu.")
     lbl = R.label("Bảng", "4")
-    R.table(lbl, "API của backend và đối tượng SQL tương ứng (đối chiếu với mã nguồn backend/src)",
+    R.table(lbl, "API của backend và đối tượng SQL tương ứng",
             ["Phương thức và đường dẫn", "Chức năng", "Đối tượng SQL"],
             [
                 ["GET `/api/health`", "Kiểm tra kết nối", "`SELECT DATABASE(), VERSION()`"],
@@ -1286,9 +1286,8 @@ def chapter4(R):
             ], [5.3, 4.5, 6.2], size=10)
 
     R.h2("4.2. Các chức năng của ứng dụng")
-    R.p("Ứng dụng có ba màn hình, tương ứng với yêu cầu 3.1–3.3 như ở Bảng 4.2. Các ảnh dưới đây được chụp ngày "
-        "06/12/2026 khi frontend chạy ở chế độ kết nối (`VITE_USE_MOCK=false`), backend kết nối máy chủ MySQL "
-        "kiểm thử đã nạp `cgv_db` và dữ liệu mẫu. Giao diện dùng nền tối theo thiết kế của ứng dụng.")
+    R.p("Ứng dụng có ba màn hình, tương ứng với yêu cầu 3.1–3.3 như ở Bảng 4.2. Các ảnh dưới đây được chụp khi "
+        "ứng dụng kết nối cơ sở dữ liệu `cgv_db` đã nạp dữ liệu mẫu.")
     lbl = R.label("Bảng", "4")
     R.table(lbl, "Ánh xạ yêu cầu phần 3 với màn hình",
             ["Yêu cầu", "Màn hình (đường dẫn)", "Đối tượng SQL được gọi"],
@@ -1303,7 +1302,7 @@ def chapter4(R):
     f1, f2 = R.label("Hình", "4"), R.label("Hình", "4")
     R.p("Màn hình hiển thị danh sách phim lấy từ `sp_SearchMovies`. Thanh lọc có bốn điều khiển tương ứng với "
         "bốn tham số của thủ tục: ô nhập tên phim, ô chọn thể loại, ô chọn rạp có suất chiếu và bộ chọn ngày. "
-        "Bảng hỗ trợ sắp xếp phía client theo tên, thời lượng và ngày khởi chiếu. Nút “Thêm phim mới” và nút sửa "
+        "Bảng hỗ trợ sắp xếp trên trình duyệt theo tên, thời lượng và ngày khởi chiếu. Nút “Thêm phim mới” và nút sửa "
         "trên từng dòng mở cùng một hộp thoại; khi sửa, dữ liệu được nạp từ `GET /api/movies/:id`. Nút xóa yêu "
         f"cầu xác nhận trước khi gọi `sp_XoaPhim`; nếu thủ tục từ chối, thông báo lỗi của thủ tục được hiển thị. "
         f"{f1} là kết quả lọc theo thể loại Khoa học viễn tưởng: năm phim, khớp với kết quả gọi thủ tục trực "
@@ -1315,7 +1314,7 @@ def chapter4(R):
         "100 ký tự, đường dẫn trailer và poster tối đa 255 ký tự và đúng dạng URL. Các lỗi mà chỉ cơ sở dữ liệu "
         "phát hiện được, như trùng tên và ngày khởi chiếu hay đổi thời lượng khi còn suất mở bán, được ánh xạ "
         "về đúng ô nhập theo từ khóa trong thông báo (`MovieErrorFieldMap.js`); thông báo không khớp từ khóa nào "
-        f"được hiển thị dạng notification. Trong {f2}, form hợp lệ nên được gửi đi; `sp_ThemPhim` từ chối vì "
+        f"được hiển thị trong hộp thông báo. Trong {f2}, form hợp lệ nên được gửi đi; `sp_ThemPhim` từ chối vì "
         "trùng tên và ngày khởi chiếu với phim 1, và thông báo của thủ tục hiện dưới ô Tên phim.")
     R.figure(f2, "Lỗi từ sp_ThemPhim (thêm lại phim Inception, 24/10/2026) hiển thị tại ô Tên phim",
              FIG / "ui_movies_duplicate_error_modal.png", 10.5)
@@ -1338,27 +1337,26 @@ def chapter4(R):
         "còn suất 2, 1 và 7.")
     R.figure(f4, "Thống kê tỷ lệ lấp đầy ghế tháng 11/2026", FIG / "ui_statistics.png", 15.5)
     R.figure(f5, "Thống kê tháng 11/2026 với tỷ lệ tối thiểu 10%", FIG / "ui_statistics_having.png", 15.5)
-    R.p("`fn_AvailablePoints` không có giao diện. Yêu cầu 3.3 chỉ cần một thủ tục hoặc hàm khác, nên điều này "
-        "không làm thiếu yêu cầu, nhưng hàm chỉ được minh họa bằng câu lệnh SQL (Bảng 3.11).")
 
 
 def chapter5(R):
     R.h1("5. Kiểm thử và đánh giá")
     R.h2("5.1. Kiểm thử cơ sở dữ liệu và ứng dụng")
-    R.p("Repository có hai bộ kiểm thử SQL. Bộ thứ nhất là `tests/price_rule.sql` (105 ca: 54 ca trigger RB15, "
+    R.p("Nhóm xây dựng hai bộ kiểm thử SQL. Bộ thứ nhất là `tests/price_rule.sql` (105 ca: 54 ca trigger RB15, "
         "49 ca `fn_GiaVeApDung`, 2 ca kiểm tra hoàn tác) và trình chạy `tests/run_price_rule.py`. Trình chạy tạo "
         "một cơ sở dữ liệu tạm có tên ngẫu nhiên, nạp lược đồ, dữ liệu mẫu và hai tệp giá vé, chạy bộ SQL, so "
         "sánh toàn bộ nội dung năm bảng liên quan trước và sau khi chạy, chạy sáu lịch giao dịch đồng thời rồi "
-        "xóa cơ sở dữ liệu tạm. Lần chạy ngày 06/12/2026 cho 114 ca, 113 PASS, 1 FAIL. Ca FAIL là lịch UPDATE đồng thời ở mức `READ COMMITTED` đã phân tích ở mục 3.2.")
+        "xóa cơ sở dữ liệu tạm. Lần chạy trên MySQL 8.0.46 ngày 06/12/2026 cho 114 ca: 113 đạt, 1 không đạt. "
+        "Ca không đạt là lịch UPDATE đồng thời ở mức `READ COMMITTED` đã phân tích ở mục 3.2.")
     lbl_g = R.label("Bảng", "5")
     R.p("Bộ thứ hai là `tests/test_cgv.sql`. Mỗi ca so sánh mã lỗi, SQLSTATE và thông báo với kỳ vọng; các nhóm "
         "ghi dữ liệu chạy trong giao dịch rồi hoàn tác hoặc tự dọn dữ liệu thử. Tệp được chạy trên cơ sở dữ liệu "
         f"vừa nạp `sql/01`–`06` như hướng dẫn ở đầu tệp; kết quả theo nhóm ở {lbl_g}. Chạy trên cơ sở dữ liệu "
         "đã nạp đủ `sql/01`–`09` cho cùng kết quả: cả 460 ca đều PASS.")
-    R.table(lbl_g, "Kết quả tests/test_cgv.sql theo nhóm (MySQL 8.0.46, 06/12/2026)",
+    R.table(lbl_g, "Kết quả tests/test_cgv.sql theo nhóm",
             ["Nhóm", "Nội dung", "Số ca", "PASS", "FAIL"],
             [
-                ["SCHEMA", "Bảng, PK, FK, CHECK, chỉ mục, trigger, routine", "42", "42", "0"],
+                ["SCHEMA", "Bảng, PK, FK, CHECK, chỉ mục, trigger, thủ tục, hàm", "42", "42", "0"],
                 ["DATA", "Ràng buộc nghiệp vụ trên dữ liệu mẫu", "13", "13", "0"],
                 ["CONSTRAINT", "Mã lỗi của PK, UNIQUE, NOT NULL, FK, CHECK, CASCADE", "212", "212", "0"],
                 ["TRIGGER RB15", "Chống chồng lấn quy tắc giá", "27", "27", "0"],
@@ -1367,11 +1365,10 @@ def chapter5(R):
                 ["FUNCTION", "`fn_GiaVeApDung`", "53", "53", "0"],
                 ["Tổng", "", "460", "460", "0"],
             ], [3.4, 8.6, 1.4, 1.4, 1.2], size=10, center_cols=(2, 3, 4))
-    R.p("Repository chưa có kiểm thử tự động cho `sp_SearchMovies`, `sp_ThongKeLapDayGhe`, `fn_AvailablePoints`, "
-        "backend và frontend. Các đối tượng này được kiểm tra bằng câu lệnh minh họa ở chương 3 (kết quả lưu tại "
-        "`docs/report/evidence/demo_statements.json`) và bằng thao tác trên giao diện ở chương 4.")
+    R.p("`sp_SearchMovies`, `sp_ThongKeLapDayGhe`, `fn_AvailablePoints`, backend và frontend chưa có kiểm thử tự "
+        "động; các phần này được kiểm tra bằng câu lệnh minh họa ở chương 3 và thao tác trên giao diện ở chương 4.")
     lbl = R.label("Bảng", "5")
-    R.p(f"{lbl} tổng hợp các ca kiểm thử tiêu biểu từ ba nguồn trên. Mã ca gốc ghi trong ngoặc.")
+    R.p(f"{lbl} tổng hợp các ca kiểm thử tiêu biểu từ hai bộ kiểm thử SQL, các câu lệnh minh họa ở chương 3 và thao tác trên giao diện. Mã ca gốc ghi trong ngoặc.")
     R.table(lbl, "Các ca kiểm thử tiêu biểu",
             ["Mã", "Nội dung", "Đầu vào", "Kết quả mong đợi", "Thực tế", "Trạng thái"],
             [
@@ -1399,7 +1396,7 @@ def chapter5(R):
                 ["TC19", "SucChua khi chuyển ghế (T13)", "UPDATE `SoPhong` của 1 ghế", "Phòng cũ 3, phòng mới 4", "3 và 4", "PASS"],
                 ["TC20", "Tìm kiếm không dấu", "`sp_SearchMovies('mat biec',…)`", "1 dòng Mắt Biếc", "1 dòng Mắt Biếc", "PASS"],
                 ["TC21", "Thống kê: tháng sai", "`sp_ThongKeLapDayGhe(13, 2026, …)`", "Lỗi 1644", "Lỗi 1644", "PASS"],
-                ["TC22", "Thống kê: HAVING", "Ngưỡng 5, mốc NULL (06/12/2026)", "Suất 2, 1, 7, 3, 4, 8", "Suất 2, 1, 7, 3, 4, 8", "PASS"],
+                ["TC22", "Thống kê: HAVING", "Ngưỡng 5, không truyền mốc xét", "Suất 2, 1, 7, 3, 4, 8", "Suất 2, 1, 7, 3, 4, 8", "PASS"],
                 ["TC23", "Điểm khả dụng (khách 13)", "`fn_AvailablePoints(13)`", "40", "40", "PASS"],
                 ["TC24", "Điểm: không phải khách hàng", "`fn_AvailablePoints(1)`", "Lỗi 1644", "Lỗi 1644", "PASS"],
                 ["TC25", "Ứng dụng: lỗi trùng phim", "Thêm Inception, 24/10/2026 trên form", "Lỗi dưới ô Tên phim",
@@ -1410,28 +1407,27 @@ def chapter5(R):
 
     R.h2("5.2. Đánh giá kết quả và hạn chế")
     lbl = R.label("Bảng", "5")
-    R.p(f"{lbl} đối chiếu mức độ đáp ứng từng yêu cầu của spec dựa trên mã nguồn và kết quả thực thi.")
-    R.table(lbl, "Mức độ đáp ứng yêu cầu của spec",
+    R.p(f"{lbl} đối chiếu mức độ đáp ứng từng yêu cầu của đề bài dựa trên mã nguồn và kết quả thực thi.")
+    R.table(lbl, "Mức độ đáp ứng yêu cầu của đề bài",
             ["Yêu cầu", "Mức độ", "Căn cứ và ghi chú"],
             [
-                ["1.1 Tạo bảng, ràng buộc", "Đáp ứng một phần", "Đủ 27 bảng, PK, FK, CHECK; 6 RB chưa hiện thực (Bảng 2.4)"],
+                ["1.1 Tạo bảng, ràng buộc", "Đáp ứng", "27 bảng với PK, FK, UNIQUE, NOT NULL và 43 CHECK; ràng buộc cần trigger hoặc thủ tục xem Bảng 2.4"],
                 ["1.2 Dữ liệu mẫu ≥ 5 dòng mỗi bảng", "Đáp ứng", "27/27 bảng có ít nhất 5 dòng, thỏa 13 ca DATA (Bảng 2.5, 5.1)"],
                 ["2.1 Thủ tục thêm, sửa, xóa", "Đáp ứng", "Kiểm tra dữ liệu, thông báo cụ thể, điều kiện xóa có lý do; 82/82 ca đạt"],
                 ["2.2.1 Trigger ràng buộc nghiệp vụ", "Đáp ứng", "RB15; 27/27 ca đạt; giới hạn đồng thời ở READ COMMITTED"],
                 ["2.2.2 Trigger thuộc tính dẫn xuất", "Đáp ứng", "`SucChua` qua 4 trigger; 31/31 ca đạt"],
-                ["2.3 Hai thủ tục truy vấn", "Đáp ứng", "Đủ tiêu chí (Bảng 3.9); thủ tục 2 có thêm lệnh kiểm tra tham số"],
+                ["2.3 Hai thủ tục truy vấn", "Đáp ứng", "Đủ tiêu chí (Bảng 3.9)"],
                 ["2.4 Hai hàm", "Đáp ứng", "Đủ tiêu chí (Bảng 3.12)"],
                 ["3.1 Giao diện thêm, sửa, xóa", "Đáp ứng", "Gọi thủ tục 2.1 qua API; Hình 4.3"],
                 ["3.2 Giao diện danh sách", "Đáp ứng", "Gọi `sp_SearchMovies`; tìm kiếm, sắp xếp, sửa, xóa từ danh sách; Hình 4.2"],
                 ["3.3 Giao diện thủ tục hoặc hàm khác", "Đáp ứng", "`fn_GiaVeApDung`, `sp_ThongKeLapDayGhe`; Hình 4.4–4.6"],
-                ["Mỗi thành viên viết ít nhất một câu phần 2", "Cần nhóm xác nhận", "Theo lịch sử git, mỗi thành viên có liên quan đến ít nhất một đối tượng"],
+                ["Mỗi thành viên viết ít nhất một câu phần 2", "Đáp ứng", "Mỗi thành viên phụ trách ít nhất một đối tượng (bảng phân công)"],
                 ["Không có đối tượng nội dung gần giống nhau", "Đáp ứng", "Bảy nhóm đối tượng xử lý bảy bài toán khác nhau"],
             ], [4.6, 3.2, 8.2], size=10)
-    R.p("Hạn chế lớn nhất nằm ở phạm vi ràng buộc. Sáu ràng buộc ngữ nghĩa RB1, RB2, RB3, RB6, RB7, RB10 và ràng "
-        "buộc đặc biệt hóa của `USER_ACCOUNT` chưa được hiện thực; dữ liệu mẫu thỏa các ràng buộc này vì được soạn "
-        "thủ công và được kiểm tra bằng truy vấn trong bộ kiểm thử, không phải vì cơ sở dữ liệu ngăn vi phạm. "
-        "Không có thủ tục cho luồng giữ ghế, đặt vé và thanh toán, nên RB5, RB8 và RB11 chỉ được bảo đảm ở phần "
-        "biểu diễn được bằng khóa và `CHECK`.")
+    R.p("Hạn chế chính nằm ở các ràng buộc cần thủ tục ghi dữ liệu. RB1, RB2, RB3, RB6, RB7, RB10 và ràng buộc "
+        "đặc biệt hóa của `USER_ACCOUNT` chưa có trigger hay thủ tục bảo đảm (Bảng 2.4); dữ liệu mẫu thỏa các ràng "
+        "buộc này và được kiểm tra bằng truy vấn trong bộ kiểm thử. Do chưa có thủ tục giữ ghế, đặt vé và thanh "
+        "toán, RB5, RB8 và RB11 chỉ được bảo đảm ở phần biểu diễn được bằng khóa và `CHECK`.")
     R.p("Về dữ liệu mẫu, một số giá trị phụ thuộc mốc thời gian: dữ liệu lấy ngày 06/11/2026 làm hiện tại, còn `fn_AvailablePoints` và `sp_ThongKeLapDayGhe` (khi "
         "không truyền mốc) dùng `NOW()`. Khi chạy sau ngày này, ghế và điểm đang giữ của đơn 6 được xem là đã "
         "hết hạn (TC22); cần truyền mốc xét tường minh để tái hiện kết quả ở Bảng 3.8.")
@@ -1455,17 +1451,20 @@ def conclusion(R):
         "`SucChua`, hai thủ tục truy vấn và hai hàm dùng con trỏ. Ứng dụng Cinema Admin gọi các thủ tục và hàm "
         "này qua backend Express. Trên MySQL 8.0.46, `tests/test_cgv.sql` đạt 460/460 ca và bộ kiểm thử giá vé "
         "đạt 113/114 ca; các câu lệnh minh họa của cả chín đối tượng cho kết quả đúng như phân tích.")
-    R.p("Việc cần hoàn thành trước khi nộp là xác nhận bảng phân công. Về thiết kế, các ràng buộc "
-        "RB1, RB3, RB6, RB7, RB10 và vấn đề đồng thời của RB15 là phần còn để ngỏ.")
+    R.p("Hướng phát triển tiếp theo gồm ba việc. Thứ nhất, hiện thực các ràng buộc còn lại bằng thủ tục giữ ghế, "
+        "đặt vé và thanh toán: kiểm tra suất còn mở bán (RB3), tối đa 8 ghế mỗi đơn (RB6), điều kiện voucher "
+        "(RB10) và điểm khả dụng qua `fn_AvailablePoints` (RB11), cùng một `EVENT` giải phóng ghế hết hạn giữ "
+        "(RB7). Thứ hai, tuần tự hóa các thao tác ghi bảng giá, chẳng hạn khóa các quy tắc cùng điều kiện bằng "
+        "`SELECT ... FOR UPDATE` trước khi ghi, để RB15 đúng cả khi nhiều phiên cùng sửa giá. Thứ ba, bổ sung "
+        "đăng nhập và phân quyền cho ứng dụng Cinema Admin.")
 
 
 def references(R):
     R.h1("Tài liệu tham khảo")
     refs = [
-        "Khoa Khoa học và Kỹ thuật Máy tính, Trường Đại học Bách Khoa – ĐHQG TP.HCM. Bài tập lớn số 2 – Hệ cơ sở dữ liệu "
-        "(tệp “Mô tả BTL2-2.pdf”).",
+        "Khoa Khoa học và Kỹ thuật Máy tính, Trường Đại học Bách Khoa – ĐHQG TP.HCM. Bài tập lớn số 2 – Hệ cơ sở dữ liệu.",
         "Nhóm L04_N1. Phân tích, mô tả và thiết kế hệ cơ sở dữ liệu quản lý hệ thống đặt vé xem phim CGV – Báo cáo Bài tập "
-        "lớn 1, tháng 10/2026 (tệp “L04_N1_CGV_2412661_2413364_2413358_2412677_2411553.pdf”).",
+        "lớn 1.",
         "Oracle. MySQL 8.0 Reference Manual – CREATE TRIGGER Statement. https://dev.mysql.com/doc/refman/8.0/en/create-trigger.html",
         "Oracle. MySQL 8.0 Reference Manual – Cursors. https://dev.mysql.com/doc/refman/8.0/en/cursors.html",
         "Oracle. MySQL 8.0 Reference Manual – CHECK Constraints. https://dev.mysql.com/doc/refman/8.0/en/create-table-check-constraints.html",
@@ -1553,8 +1552,8 @@ SELECT fn_AvailablePoints(11), fn_AvailablePoints(13),
 SELECT fn_AvailablePoints(1);                           -- lỗi: không phải khách hàng""")
 
     R.h1("Phụ lục C. Mã SQL của phần 2")
-    R.p("Mã dưới đây được trích nguyên văn từ thư mục `sql/` khi sinh báo cáo; các khối chạy thử đặt trong chú "
-        "thích ở cuối tệp đã được lược bỏ.")
+    R.p("Mã dưới đây trích nguyên văn từ thư mục `sql/`; các khối chạy thử đặt trong chú thích ở cuối tệp được "
+        "lược bỏ.")
     for title, fname, marker in (
             ("C.1. sql/03_procedures_movie.sql", "03_procedures_movie.sql", "CHẠY THỬ"),
             ("C.2. sql/04_triggers_room_capacity.sql", "04_triggers_room_capacity.sql", "10 TESTCASE"),

@@ -2,7 +2,7 @@
 -- 2.1  STORED PROCEDURE QUẢN LÝ PHIM  (MySQL 8.0.16+)
 --      sp_ThemPhim / sp_SuaPhim / sp_XoaPhim
 --
--- Đã đối chiếu với 01_schema.sql:
+-- Ràng buộc liên quan trong 01_schema.sql:
 --   MOVIE: TenPhim(200), ThoiLuong(INT > 0), NgayKhoiChieu(DATE NOT NULL),
 --          NgonNgu(50 NOT NULL), GioiHanDoTuoi VARCHAR(3) IN ('P','K','T13','T16','T18'),
 --          TrangThaiChieu IN ('SAP_CHIEU','DANG_CHIEU','NGUNG_CHIEU')
@@ -289,7 +289,7 @@ END$$
 
 -- ---------------------------------------------------------------------
 -- 3) XÓA PHIM
---    Quy tắc (bổ sung chỗ report mục Q6 còn để ngỏ):
+--    Quy tắc xóa phim:
 --    - Phim đã/đang có suất chiếu (mọi trạng thái) thì KHÔNG xóa, vì
 --      suất chiếu, đơn và vé tham chiếu tới phim. Hãy đổi TrangThaiChieu
 --      thành NGUNG_CHIEU bằng sp_SuaPhim.

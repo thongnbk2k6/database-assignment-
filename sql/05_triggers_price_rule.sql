@@ -3,7 +3,6 @@
 -- INSERT có thể thêm khoảng trùng; UPDATE có thể đổi khoảng/điều kiện thành
 -- trùng. DELETE chỉ bỏ một khoảng nên không thể tạo chồng lấn mới.
 -- NOT NULL, CHECK chk_price_hieuluc, chk_price_gia và FK đã có trong schema.
--- Không tạo lại bảng và không sửa dữ liệu có sẵn.
 --
 -- Cùng (MaLoaiVe, MaLoaiGhe, DinhDangChieu, KhungGio), hai khoảng nửa mở
 -- giao nhau khi A.HieuLucTu < B.HieuLucDen AND A.HieuLucDen > B.HieuLucTu.

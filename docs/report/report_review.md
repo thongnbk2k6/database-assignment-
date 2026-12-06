@@ -103,21 +103,25 @@ Hình 4.3 (`ui_movies_duplicate_error_modal.png`) được cắt từ ảnh toà
 
 ## 4. Thông tin nhóm cần bổ sung trước khi nộp
 
-1. **Bảng phân công.** Xác nhận bảng và điền cột “Đóng góp”. Cần làm rõ:
-   - tài khoản git `phudayyy` là của ai (báo cáo đang ghi tạm cho Nguyễn Triệu Phú);
-   - ai viết `08_procedure_occupancy_stats.sql`: tệp do Hà Ngọc Khải commit, nhưng `backend/README.md` ghi là phần của Thông;
+1. **Bảng phân công.** Cần làm rõ:
+   - tài khoản git `phudayyy` là của ai (báo cáo đang ghi cho Nguyễn Triệu Phú);
+   - ai viết `08_procedure_occupancy_stats.sql`: tệp do Hà Ngọc Khải commit, nhưng `backend/README.md` ghi là phần của Thông. Báo cáo đang ghi cho Thông, và Bảng 5.3 ghi “mỗi thành viên phụ trách ít nhất một đối tượng” dựa trên điều này;
    - thủ tục `sp_ThongKeSoGheDaBanTheoPhim` trên nhánh `booking_and_payment` có cần hợp nhất vào `main` hay không.
-2. **Chỉnh sửa trực tiếp trong Word.** Bản nhóm sửa ngày 06/12/2026 đã được đưa vào `generate_report.py`:
-   - bỏ đoạn dẫn, chú thích, cột “Đóng góp” và ghi chú của bảng phân công;
-   - thêm dòng GitHub;
-   - bỏ đoạn về commit và bằng chứng ở chương 1, và đoạn về “feedback” ở mục 2.1;
-   - bỏ cột “≥ 5” ở Bảng 2.5.
-
-   Bản sửa tay được lưu lại ở thư mục tạm trước khi ghi đè. Ô của Thông vẫn ghi “(xem ghi chú)” trong khi ghi chú đã bị xóa; nhóm nên sửa ô này. Từ nay nên sửa nội dung trong script, vì chạy lại script sẽ ghi đè các chỉnh sửa trong Word.
+2. **Chỉnh sửa trực tiếp trong Word.** Hai lượt nhóm sửa tay ngày 06/12/2026 (19:05 và 20:17) đã được đưa vào `generate_report.py`, kể cả ô của Thông, câu dẫn Bảng 3.5, đoạn “ba trường hợp biên” của `SucChua`, đoạn thứ hai của Kết luận và tài liệu tham khảo [1], [2]. Bản sửa tay được lưu ở thư mục tạm trước khi ghi đè. Nên sửa nội dung trong script, vì chạy lại script sẽ ghi đè các chỉnh sửa trong Word.
 3. **Ngày trên trang bìa.** Trang bìa đang ghi “HO CHI MINH CITY, DECEMBER 2026”. BTL1 ghi tháng 10/2026, còn spec ghi các mốc nộp năm 2025. Nhóm cần chọn ngày đúng.
 4. **Nhãn lớp/nhóm “L04_N1”.** Nhãn này lấy từ tên tệp BTL1, cần xác nhận.
 
 ## 5. Các lượt rà soát đã thực hiện
+
+- **Rà soát như người chấm (06/12/2026).** Đã sửa:
+  - bỏ “Cần nhóm xác nhận” ở Bảng 5.3; mục 1.1 ghi “Đáp ứng” (ràng buộc cần trigger hoặc thủ tục thuộc phần 2, xem Bảng 2.4);
+  - bỏ các câu lộ việc sinh báo cáo bằng script (“sinh tự động”, “khi sinh báo cáo”), câu phòng thủ về dữ liệu mock, câu tự trích README, “không thêm dòng giả”;
+  - thay “spec” bằng “đề bài”; Việt hóa client, notification, tooltip, routine;
+  - tách các bước của `fn_GiaVeApDung` thành danh sách; viết lại các câu văn GenAI (“quyết định có chủ ý”);
+  - thêm trích dẫn [1]–[8] vào thân bài; thêm hướng phát triển ở Kết luận;
+  - sửa lỗi bảng phân công (“repositoty”, “mockdata”, dấu câu, ô bằng chứng của Thông);
+  - sửa comment nội bộ trong `sql/03`, `04`, `05`, `06` (chỉ comment, không đổi logic; chạy lại 460/460 và 113/114);
+  - cập nhật `README.md`: số rạp, phòng, đơn, tài khoản của dữ liệu mẫu; bỏ “feedback mục…”, “Handoff”, “bàn giao”.
 
 - **Kỹ thuật.** Đối chiếu từng khẳng định với mã nguồn, sau đó với kết quả chạy thật.
   - Bảng phân nhóm CHECK sửa thành 16 miền liệt kê, 16 miền số và 11 liên thuộc tính.

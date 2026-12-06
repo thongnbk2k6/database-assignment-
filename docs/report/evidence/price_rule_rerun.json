@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "database": "cgv_price_test_1a8628acc0b34e65b1d2222fa5b2aa86",
-    "started_at": "2026-12-06T19:42:46.403738+07:00",
+    "database": "cgv_price_test_2477f62695af45598d3174d2e0e2384f",
+    "started_at": "2026-12-06T20:29:37.329129+07:00",
     "mysql_version": "8.0.46",
     "isolation": "REPEATABLE-READ",
     "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
@@ -9,8 +9,8 @@
       "tests/run_price_rule.py": "7b96f0dec66cc97587cbceb51d5bc5411001363195f86b38d75fd49828059837",
       "sql/01_schema.sql": "c4948504d6b4f8e20ace88ccfb189013e2294cb89364a4a4d034b610c1038d59",
       "sql/02_seed.sql": "4c21b771d280bf174058425fb2d81b4dce9481d03fbf162ec15623a53537f7ee",
-      "sql/05_triggers_price_rule.sql": "f87e2270f3c40bfe722748d2c7155ebf6b908d6e405587a27b9b92c7934272dc",
-      "sql/06_function_ticket_price.sql": "711fdfb61f1daf9510bad25fc1486cded6f0ac4f0cf38448414188d002ff1ce3",
+      "sql/05_triggers_price_rule.sql": "5fcdea173c8c625f81abda8c383de0397ac038381cbf688be1f1abd633844738",
+      "sql/06_function_ticket_price.sql": "7f8deb55ad5ab5eaf93848fa4e2b6f9b57113ab02337496845ca23dda307eeba",
       "tests/price_rule.sql": "fa6025445ad8f20ddae7d8c118d14c3a00d4e1ec63742b7bee729206d8f2dc23"
     },
     "database_dropped": true

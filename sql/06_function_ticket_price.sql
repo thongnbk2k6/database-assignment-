@@ -2,7 +2,7 @@
 -- 2.4 - Giá vé áp dụng: fn_GiaVeApDung(MaSuatChieu, MaLoaiGhe, MaLoaiVe)
 -- Trả DECIMAL(12,0), cùng kiểu PRICE_RULE.MucGia; chưa trừ voucher/điểm.
 --
--- QUY ƯỚC TRIỂN KHAI (report chưa xác định đầy đủ):
+-- QUY ƯỚC TRIỂN KHAI (BTL1 chưa quy định cụ thể):
 -- * Xét hiệu lực tại SHOWTIME.GioBatDau, không dùng NOW()/giờ đặt vé.
 -- * Giờ địa phương trong DATETIME: SANG [00:00,12:00), CHIEU [12:00,18:00),
 --   TOI [18:00,24:00). Phù hợp các suất mẫu 09:30, 12:30 và 18:00.
@@ -11,7 +11,6 @@
 -- CURSOR + LOOP đáp ứng yêu cầu bài tập, duyệt các giá khớp trong một truy
 -- vấn. Không lấy tùy ý LIMIT 1; phát hiện dòng thứ hai là báo dữ liệu lỗi.
 -- NOT DETERMINISTIC vì kết quả phụ thuộc dữ liệu bảng có thể thay đổi.
--- Không sửa bảng hay cấu hình GLOBAL của server.
 -- =====================================================================
 
 USE cgv_db;

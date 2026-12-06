@@ -7,7 +7,7 @@
 --
 -- Bảng liên quan: SCREENING_ROOM, SEAT
 --
--- ĐỐI CHIẾU EERD BTL1 & KIỂU DỮ LIỆU (sql/01_schema.sql):
+-- CÁC CỘT LIÊN QUAN (sql/01_schema.sql):
 --   SCREENING_ROOM.MaRap      INT NOT NULL (PK, FK -> CINEMA.MaRap)
 --   SCREENING_ROOM.SoPhong    INT NOT NULL (PK - khóa bộ phận thực thể yếu)
 --   SCREENING_ROOM.LoaiPhong  VARCHAR(10) NOT NULL ('THUONG', 'IMAX', '4DX')
