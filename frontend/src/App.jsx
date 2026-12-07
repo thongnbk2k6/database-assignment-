@@ -10,6 +10,7 @@ import { AppLayout } from './layouts/AppLayout.jsx';
 import { MovieManagementPage } from './pages/Movie Management/MovieManagementPage.jsx';
 import { ShowtimeSearchPage } from './pages/Showtime Search/ShowtimeSearchPage.jsx';
 import { OccupancyStatisticsPage } from './pages/Statistics/OccupancyStatisticsPage.jsx';
+import { PriceRuleManagementPage } from './pages/Price Rules/PriceRuleManagementPage.jsx';
 import './styles/Global.css';
 
 dayjs.locale('vi');
@@ -32,6 +33,7 @@ export function App() {
             <Route index element={<Navigate to="/movies" replace />} />
             <Route path="movies" element={<MovieManagementPage />} />
             <Route path="showtimes" element={<ShowtimeSearchPage />} />
+            <Route path="price-rules" element={<PriceRuleManagementPage />} />
             <Route path="statistics" element={<OccupancyStatisticsPage />} />
             <Route path="*" element={<Navigate to="/movies" replace />} />
           </Route>

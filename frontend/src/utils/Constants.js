@@ -29,3 +29,13 @@ export const STATUS_COLOR_MAP = {
   DANG_CHIEU: { bg: 'rgba(82, 196, 26, 0.16)', text: '#52C41A', border: '#52C41A' },
   NGUNG_CHIEU: { bg: 'rgba(92, 92, 92, 0.16)', text: '#A3A3A3', border: '#5C5C5C' }
 };
+
+/** Định dạng chiếu hợp lệ của PRICE_RULE (CHECK chk_price_dd) */
+export const FORMAT_OPTIONS = ['2D', '3D', 'IMAX', '4DX'].map((v) => ({ value: v, label: v }));
+
+/** Khung giờ của PRICE_RULE (CHECK chk_price_khung); mốc giờ theo quy ước trong fn_GiaVeApDung */
+export const TIME_SLOT_OPTIONS = [
+  { value: 'SANG', label: 'Sáng', range: '00:00 – 12:00' },
+  { value: 'CHIEU', label: 'Chiều', range: '12:00 – 18:00' },
+  { value: 'TOI', label: 'Tối', range: '18:00 – 24:00' }
+];

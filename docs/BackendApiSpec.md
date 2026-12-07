@@ -13,6 +13,7 @@
 | **1. Quản lý phim** | Thêm, sửa, xóa phim | `sp_ThemPhim`, `sp_SuaPhim`, `sp_XoaPhim` | Mục 3.1 & 2.1 |
 | **1 & 2. Danh mục & Tìm kiếm** | Tra cứu danh mục, tìm phim & suất | `GENRE`, `CINEMA`, `sp_SearchMovies` | Mục 3.2 & 2.3 |
 | **2. Chi tiết suất chiếu** | Tra cứu ma trận giá vé áp dụng | `fn_GiaVeApDung(MaSuatChieu, MaLoaiGhe, MaLoaiVe)` | Mục 3.3 & 2.4 |
+| **4. Quy tắc giá vé** | Xem, lọc, thêm, sửa, xóa `PRICE_RULE`; tra giá một suất | `INSERT/UPDATE/DELETE PRICE_RULE` (trigger `trg_PriceRule_BeforeInsert_Overlap`, `trg_PriceRule_BeforeUpdate_Overlap`), `fn_GiaVeApDung` | Mục 2.2.1 & 2.4 |
 | **3. Thống kê lấp đầy** | Báo cáo tỷ lệ lấp đầy ghế theo suất | `sp_ThongKeLapDayGhe` (kết hợp `SucChua` từ Trigger) | Mục 3.3, 2.3 & 2.2.2 |
 
 ---
@@ -47,6 +48,15 @@
 | 10 | `GET /api/showtimes/:id/detail` | Chi tiết suất, sức chứa, đếm trạng thái ghế, gọi **`fn_GiaVeApDung(?,?,?)`** cho mọi cặp loại ghế × loại vé | `at` (mốc thời gian xét ghế đang giữ) | Thông tin suất + ma trận `BangGia:[{MaLoaiGhe, TenLoaiGhe, MaLoaiVe, TenLoaiVe, Gia, Loi}]` |
 | 11 | `GET /api/statistics/occupancy` | **`CALL sp_ThongKeLapDayGhe(?,?,?,?,?)`** | `month, year, movieId, minRate, at` | Danh sách suất chiếu kèm `SucChua, SoGheDaBan, SoGheDangGiu, TyLeLapDay` |
 
+| 12 | `GET /api/seat-types` | `SELECT MaLoaiGhe, TenLoaiGhe FROM SEAT_TYPE ORDER BY MaLoaiGhe` | — | `[{MaLoaiGhe, TenLoaiGhe}]` |
+| 13 | `GET /api/ticket-types` | `SELECT MaLoaiVe, TenLoaiVe FROM TICKET_TYPE ORDER BY MaLoaiVe` | — | `[{MaLoaiVe, TenLoaiVe}]` |
+| 14 | `GET /api/price-rules` | `SELECT` `PRICE_RULE` JOIN `SEAT_TYPE`, `TICKET_TYPE` | `format, timeSlot, seatTypeId, ticketTypeId, activeAt` (tùy chọn; `activeAt` lọc `HieuLucTu <= activeAt < HieuLucDen`) | `[{MaQuyTac, DinhDangChieu, KhungGio, HieuLucTu, HieuLucDen, MucGia, MaLoaiGhe, TenLoaiGhe, MaLoaiVe, TenLoaiVe}]` |
+| 15 | `POST /api/price-rules` | **`INSERT INTO PRICE_RULE`** (trigger RB15 + CHECK + FK kiểm tra) | Body JSON theo mục 3.2 | HTTP 201 `{MaQuyTac}` |
+| 16 | `PUT /api/price-rules/:id` | **`UPDATE PRICE_RULE`** (trigger RB15 + CHECK + FK kiểm tra) | Body JSON theo mục 3.2 | HTTP 200 `{MaQuyTac}`; không có mã → 404 |
+| 17 | `DELETE /api/price-rules/:id` | `DELETE FROM PRICE_RULE` | — | HTTP 200 `{MaQuyTac}`; không có mã → 404 |
+| 18 | `GET /api/price-rules/showtime-options` | `SELECT` mọi suất chiếu JOIN `MOVIE` | — | `[{MaSuatChieu, GioBatDau, DinhDangChieu, TrangThai, TenPhim}]` |
+| 19 | `GET /api/price-rules/lookup` | **`SELECT fn_GiaVeApDung(?,?,?)`** | `showtimeId, seatTypeId, ticketTypeId` (bắt buộc) | `{Gia}`; lỗi của function (1644) → 400 |
+
 *Ghi chú*: `SoGheDangGiu` là số ghế có `TrangThaiGhe = 'DANG_GIU'` và `ThoiDiemHetHanGiu > at` (ghế giữ quá hạn coi như đã nhả theo RB7).
 
 ### 3.1 Cấu trúc Body JSON cho POST / PUT Phim
@@ -68,6 +78,24 @@
 ```
 - `DsTheLoai`, `DsDienVien` truyền vào SP dưới dạng chuỗi JSON `JSON.stringify(array)`. Chuỗi rỗng chuyển thành `null`.
 - `ThoiLuong` nếu rỗng hoặc không phải số thì truyền `NULL` để SP tự bắt lỗi nghiệp vụ.
+
+---
+
+### 3.2 Cấu trúc Body JSON cho POST / PUT Quy tắc giá
+```json
+{
+  "DinhDangChieu": "2D",
+  "KhungGio": "TOI",
+  "HieuLucTu": "2027-01-01 00:00:00",
+  "HieuLucDen": "2028-01-01 00:00:00",
+  "MucGia": 100000,
+  "MaLoaiGhe": 1,
+  "MaLoaiVe": 1
+}
+```
+- Backend chỉ chặn dữ liệu sai kiểu (ngày giờ sai định dạng, mã không phải số nguyên dương). Khoảng hiệu lực, giá > 0, định dạng/khung giờ, FK và chồng lấn đều để CSDL kiểm tra, nên giao diện thấy đúng lỗi của trigger/CHECK.
+- Khi trigger báo `RB15: ...` (1644), backend tìm thêm các quy tắc cùng 4 điều kiện có khoảng giao nhau và trả về `{ "message": "RB15: ...", "sqlCode": 1644, "conflicts": [ ...quy tắc... ] }` để giao diện chỉ rõ quy tắc xung đột.
+- CHECK vi phạm (3819) và NOT NULL (1048) → 400; FK sai (1452) → 409.
 
 ---
 

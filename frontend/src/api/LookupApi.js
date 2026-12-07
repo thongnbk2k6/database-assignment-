@@ -6,5 +6,11 @@ export const LookupApi = {
   },
   getCinemas() {
     return HttpClient.get('/cinemas');
+  },
+  getSeatTypes() {
+    return HttpClient.get('/seat-types');
+  },
+  getTicketTypes() {
+    return HttpClient.get('/ticket-types');
   }
 };

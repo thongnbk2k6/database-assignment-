@@ -9,6 +9,7 @@ export const AppHeader = () => {
   const getPageTitle = (pathname) => {
     if (pathname.startsWith('/movies')) return 'Quản lý phim';
     if (pathname.startsWith('/showtimes')) return 'Tìm suất chiếu';
+    if (pathname.startsWith('/price-rules')) return 'Quy tắc giá vé';
     if (pathname.startsWith('/statistics')) return 'Thống kê lấp đầy';
     return 'Tổng quan';
   };

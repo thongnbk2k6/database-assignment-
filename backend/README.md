@@ -14,15 +14,17 @@ backend/
 │   ├── Server.js               # Khởi tạo Express app, đăng ký routes, middleware CORS & xử lý lỗi tập trung
 │   ├── Database.js             # Cấu hình Connection Pool mysql2/promise kết nối MySQL (charset utf8mb4)
 │   ├── routes/
-│   │   ├── LookupRoutes.js     # GET /api/genres, GET /api/cinemas
+│   │   ├── LookupRoutes.js     # GET /api/genres, /api/cinemas, /api/seat-types, /api/ticket-types
 │   │   ├── MovieRoutes.js      # CRUD phim: GET /api/movies, POST, PUT, DELETE, GET /api/movies/:id, /options
 │   │   ├── ShowtimeRoutes.js   # GET /api/showtimes, GET /api/showtimes/:id/detail (gọi fn_GiaVeApDung)
-│   │   └── StatisticsRoutes.js # GET /api/statistics/occupancy (gọi sp_ThongKeLapDayGhe)
+│   │   ├── StatisticsRoutes.js # GET /api/statistics/occupancy (gọi sp_ThongKeLapDayGhe)
+│   │   └── PriceRuleRoutes.js  # CRUD /api/price-rules (trigger RB15), /lookup (gọi fn_GiaVeApDung)
 │   ├── repositories/
-│   │   ├── LookupRepository.js     # Query danh mục thể loại, cụm rạp
+│   │   ├── LookupRepository.js     # Query danh mục thể loại, cụm rạp, loại ghế, loại vé
 │   │   ├── MovieRepository.js      # Gọi sp_SearchMovies, sp_ThemPhim, sp_SuaPhim, sp_XoaPhim
 │   │   ├── ShowtimeRepository.js   # Query suất chiếu, đếm trạng thái ghế, tính ma trận giá qua fn_GiaVeApDung
-│   │   └── StatisticsRepository.js # Gọi thủ tục sp_ThongKeLapDayGhe
+│   │   ├── StatisticsRepository.js # Gọi thủ tục sp_ThongKeLapDayGhe
+│   │   └── PriceRuleRepository.js  # INSERT/UPDATE/DELETE PRICE_RULE, tìm quy tắc xung đột, gọi fn_GiaVeApDung
 │   └── utils/
 │       ├── AsyncHandler.js     # Bọc async/await tránh crash ứng dụng khi có lỗi
 │       └── SqlErrorMapper.js   # Bắt lỗi SQL nghiệp vụ (SIGNAL 45000 / code 1644) trả về HTTP 400 tiếng Việt
@@ -69,7 +71,7 @@ Kiểm tra kết nối: mở trình duyệt hoặc gọi API:
 
 ---
 
-## 3. Danh sách 11 API Endpoints đã map sẵn
+## 3. Danh sách 19 API Endpoints đã map sẵn
 
 | Endpoint | Method | Chức năng | Đối tượng SQL liên kết |
 |---|---|---|---|
@@ -85,6 +87,14 @@ Kiểm tra kết nối: mở trình duyệt hoặc gọi API:
 | `/api/showtimes` | GET | Lấy danh sách suất chiếu theo rạp và ngày | `SELECT FROM SHOWTIME JOIN CINEMA, ROOM` |
 | `/api/showtimes/:id/detail` | GET | Chi tiết suất, đếm ghế và bảng giá vé | Query trạng thái ghế + `SELECT fn_GiaVeApDung()` |
 | `/api/statistics/occupancy` | GET | Thống kê tỷ lệ lấp đầy ghế theo suất | `CALL sp_ThongKeLapDayGhe(?, ?, ?, ?, ?)` |
+| `/api/seat-types` | GET | Danh sách loại ghế | `SELECT FROM SEAT_TYPE` |
+| `/api/ticket-types` | GET | Danh sách loại vé | `SELECT FROM TICKET_TYPE` |
+| `/api/price-rules` | GET | Danh sách / lọc quy tắc giá | `SELECT FROM PRICE_RULE JOIN SEAT_TYPE, TICKET_TYPE` |
+| `/api/price-rules` | POST | Thêm quy tắc giá | `INSERT INTO PRICE_RULE` (trigger RB15 kiểm tra chồng lấn) |
+| `/api/price-rules/:id` | PUT | Sửa quy tắc giá | `UPDATE PRICE_RULE` (trigger RB15 kiểm tra chồng lấn) |
+| `/api/price-rules/:id` | DELETE | Xóa quy tắc giá | `DELETE FROM PRICE_RULE` |
+| `/api/price-rules/showtime-options` | GET | Danh sách suất chiếu để tra giá | `SELECT FROM SHOWTIME JOIN MOVIE` |
+| `/api/price-rules/lookup` | GET | Tra giá áp dụng cho suất + loại ghế + loại vé | `SELECT fn_GiaVeApDung(?, ?, ?)` |
 
 ---
 

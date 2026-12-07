@@ -7,6 +7,7 @@ import lookupRoutes from './routes/LookupRoutes.js';
 import movieRoutes from './routes/MovieRoutes.js';
 import showtimeRoutes from './routes/ShowtimeRoutes.js';
 import statisticsRoutes from './routes/StatisticsRoutes.js';
+import priceRuleRoutes from './routes/PriceRuleRoutes.js';
 
 dotenv.config();
 
@@ -35,11 +36,13 @@ app.use('/api', lookupRoutes);
 app.use('/api/movies', movieRoutes);
 app.use('/api/showtimes', showtimeRoutes);
 app.use('/api/statistics', statisticsRoutes);
+app.use('/api/price-rules', priceRuleRoutes);
 
 // Middleware xử lý lỗi tập trung
 app.use((err, req, res, next) => {
   const { status, message, sqlCode } = mapSqlError(err);
-  res.status(status).json({ message, sqlCode });
+  // details: thông tin bổ sung do route gắn vào lỗi (vd. các quy tắc giá xung đột RB15)
+  res.status(status).json({ message, sqlCode, ...(err.details || {}) });
 });
 
 app.listen(port, () => {

@@ -397,672 +397,220 @@
    "TenLoaiVe": "Trẻ em"
   }
  ],
- "prices": {
-  "1": [
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 180000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 200000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   }
-  ],
-  "2": [
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 95000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": 75000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 110000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 220000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   }
-  ],
-  "3": [
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 190000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 210000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   }
-  ],
-  "4": [
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 70000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": 55000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   }
-  ],
-  "5": [
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 80000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   }
-  ],
-  "6": [
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 180000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 200000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   }
-  ],
-  "7": [
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 120000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   }
-  ],
-  "8": [
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 95000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": 75000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 110000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 220000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   }
-  ],
-  "9": [
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 95000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": 75000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 1,
-    "TenLoaiGhe": "Thường",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 110000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 2,
-    "TenLoaiGhe": "VIP",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 1,
-    "TenLoaiVe": "Người lớn",
-    "Gia": 220000,
-    "Loi": null
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 2,
-    "TenLoaiVe": "Học sinh - Sinh viên",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   },
-   {
-    "MaLoaiGhe": 3,
-    "TenLoaiGhe": "Đôi",
-    "MaLoaiVe": 3,
-    "TenLoaiVe": "Trẻ em",
-    "Gia": null,
-    "Loi": "Khong co quy tac gia phu hop"
-   }
-  ]
- }
+ "allSeatTypes": [
+  {
+   "MaLoaiGhe": 1,
+   "TenLoaiGhe": "Thường"
+  },
+  {
+   "MaLoaiGhe": 2,
+   "TenLoaiGhe": "VIP"
+  },
+  {
+   "MaLoaiGhe": 3,
+   "TenLoaiGhe": "Đôi"
+  },
+  {
+   "MaLoaiGhe": 4,
+   "TenLoaiGhe": "Ghế nằm"
+  },
+  {
+   "MaLoaiGhe": 5,
+   "TenLoaiGhe": "Ghế cho người khuyết tật"
+  }
+ ],
+ "allTicketTypes": [
+  {
+   "MaLoaiVe": 1,
+   "TenLoaiVe": "Người lớn"
+  },
+  {
+   "MaLoaiVe": 2,
+   "TenLoaiVe": "Học sinh - Sinh viên"
+  },
+  {
+   "MaLoaiVe": 3,
+   "TenLoaiVe": "Trẻ em"
+  },
+  {
+   "MaLoaiVe": 4,
+   "TenLoaiVe": "Người cao tuổi"
+  },
+  {
+   "MaLoaiVe": 5,
+   "TenLoaiVe": "Thành viên U22"
+  }
+ ],
+ "priceRules": [
+  {
+   "MaQuyTac": 1,
+   "DinhDangChieu": "2D",
+   "KhungGio": "TOI",
+   "HieuLucTu": "2025-01-01 00:00:00",
+   "HieuLucDen": "2026-01-01 00:00:00",
+   "MucGia": 90000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 1
+  },
+  {
+   "MaQuyTac": 2,
+   "DinhDangChieu": "2D",
+   "KhungGio": "TOI",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 95000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 1
+  },
+  {
+   "MaQuyTac": 3,
+   "DinhDangChieu": "2D",
+   "KhungGio": "TOI",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 110000,
+   "MaLoaiGhe": 2,
+   "MaLoaiVe": 1
+  },
+  {
+   "MaQuyTac": 4,
+   "DinhDangChieu": "2D",
+   "KhungGio": "TOI",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 220000,
+   "MaLoaiGhe": 3,
+   "MaLoaiVe": 1
+  },
+  {
+   "MaQuyTac": 5,
+   "DinhDangChieu": "2D",
+   "KhungGio": "TOI",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 75000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 2
+  },
+  {
+   "MaQuyTac": 6,
+   "DinhDangChieu": "2D",
+   "KhungGio": "SANG",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 70000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 1
+  },
+  {
+   "MaQuyTac": 7,
+   "DinhDangChieu": "2D",
+   "KhungGio": "SANG",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 55000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 3
+  },
+  {
+   "MaQuyTac": 8,
+   "DinhDangChieu": "2D",
+   "KhungGio": "CHIEU",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 80000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 1
+  },
+  {
+   "MaQuyTac": 9,
+   "DinhDangChieu": "3D",
+   "KhungGio": "TOI",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 120000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 1
+  },
+  {
+   "MaQuyTac": 10,
+   "DinhDangChieu": "IMAX",
+   "KhungGio": "TOI",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 180000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 1
+  },
+  {
+   "MaQuyTac": 11,
+   "DinhDangChieu": "IMAX",
+   "KhungGio": "TOI",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 200000,
+   "MaLoaiGhe": 2,
+   "MaLoaiVe": 1
+  },
+  {
+   "MaQuyTac": 12,
+   "DinhDangChieu": "4DX",
+   "KhungGio": "TOI",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 190000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 1
+  },
+  {
+   "MaQuyTac": 13,
+   "DinhDangChieu": "4DX",
+   "KhungGio": "TOI",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 210000,
+   "MaLoaiGhe": 2,
+   "MaLoaiVe": 1
+  },
+  {
+   "MaQuyTac": 14,
+   "DinhDangChieu": "2D",
+   "KhungGio": "SANG",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 45000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 4
+  },
+  {
+   "MaQuyTac": 15,
+   "DinhDangChieu": "2D",
+   "KhungGio": "CHIEU",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 55000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 4
+  },
+  {
+   "MaQuyTac": 16,
+   "DinhDangChieu": "2D",
+   "KhungGio": "CHIEU",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 60000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 5
+  },
+  {
+   "MaQuyTac": 17,
+   "DinhDangChieu": "2D",
+   "KhungGio": "TOI",
+   "HieuLucTu": "2026-01-01 00:00:00",
+   "HieuLucDen": "2027-01-01 00:00:00",
+   "MucGia": 70000,
+   "MaLoaiGhe": 1,
+   "MaLoaiVe": 5
+  }
+ ]
 }

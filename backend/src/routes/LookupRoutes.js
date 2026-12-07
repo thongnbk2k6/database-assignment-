@@ -20,4 +20,18 @@ router.get(
   })
 );
 
+router.get(
+  '/seat-types',
+  asyncHandler(async (req, res) => {
+    res.json(await LookupRepository.getSeatTypes());
+  })
+);
+
+router.get(
+  '/ticket-types',
+  asyncHandler(async (req, res) => {
+    res.json(await LookupRepository.getTicketTypes());
+  })
+);
+
 export default router;

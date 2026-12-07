@@ -127,8 +127,8 @@ Làm theo phần **Linux** ở trên, chạy bên trong WSL. Nếu đã cài Doc
 
 ## 3. Backend và Frontend
 
-- **Backend** (`backend/`, Node.js + Express): cổng **`4000`**, cung cấp 11 REST API kết nối trực tiếp đến `cgv_db`. Kiểm tra: mở `http://localhost:4000/api/health`, kết quả mong đợi là `{ "status": "UP", "db": "cgv_db", "version": "8.0.x" }`. Chi tiết xem [backend/README.md](backend/README.md).
-- **Frontend** (`frontend/`, React + Vite): ứng dụng **Cinema Admin** quản trị phim, tra cứu suất chiếu/giá vé và xem thống kê lấp đầy ghế, tại `http://localhost:5173`.
+- **Backend** (`backend/`, Node.js + Express): cổng **`4000`**, cung cấp 19 REST API kết nối trực tiếp đến `cgv_db`. Kiểm tra: mở `http://localhost:4000/api/health`, kết quả mong đợi là `{ "status": "UP", "db": "cgv_db", "version": "8.0.x" }`. Chi tiết xem [backend/README.md](backend/README.md).
+- **Frontend** (`frontend/`, React + Vite): ứng dụng **Cinema Admin** quản trị phim, quản lý quy tắc giá vé (`PRICE_RULE`, trigger RB15, tra giá bằng `fn_GiaVeApDung`), tra cứu suất chiếu/giá vé và xem thống kê lấp đầy ghế, tại `http://localhost:5173`.
   - `npm run dev` (gốc): gọi backend thật. Vite proxy các request `/api` sang `http://localhost:4000`.
   - `npm run dev:mock` (gốc): dùng dữ liệu giả, frontend tự giả lập luật kiểm tra giống SQL.
 
@@ -163,5 +163,5 @@ RB15 (chống chồng lấn quy tắc giá) được hiện thực bằng trigge
 ---
 
 ## 6. Đặc tả API
-- Danh sách 11 API endpoint và cấu trúc request/response JSON: [`docs/BackendApiSpec.md`](docs/BackendApiSpec.md).
+- Danh sách 19 API endpoint và cấu trúc request/response JSON: [`docs/BackendApiSpec.md`](docs/BackendApiSpec.md).
 - Thủ tục thống kê lấp đầy ghế: [`sql/08_procedure_occupancy_stats.sql`](sql/08_procedure_occupancy_stats.sql).

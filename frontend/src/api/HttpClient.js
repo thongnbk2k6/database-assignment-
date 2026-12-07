@@ -21,7 +21,10 @@ HttpClient.interceptors.response.use(
       (error.code === 'ECONNREFUSED'
         ? 'Không thể kết nối đến máy chủ backend (Port 4000)'
         : 'Không kết nối được máy chủ');
-    return Promise.reject(new Error(message));
+    const err = new Error(message);
+    // Giữ nguyên body lỗi để màn hình đọc thêm chi tiết (vd. conflicts của RB15)
+    err.data = error.response?.data;
+    return Promise.reject(err);
   }
 );
 

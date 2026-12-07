@@ -25,4 +25,26 @@ export class LookupRepository {
     );
     return rows;
   }
+
+  /**
+   * Lấy danh sách loại ghế
+   * @returns {Promise<Array<{MaLoaiGhe: number, TenLoaiGhe: string}>>}
+   */
+  static async getSeatTypes() {
+    const [rows] = await pool.query(
+      'SELECT MaLoaiGhe, TenLoaiGhe FROM SEAT_TYPE ORDER BY MaLoaiGhe'
+    );
+    return rows;
+  }
+
+  /**
+   * Lấy danh sách loại vé
+   * @returns {Promise<Array<{MaLoaiVe: number, TenLoaiVe: string}>>}
+   */
+  static async getTicketTypes() {
+    const [rows] = await pool.query(
+      'SELECT MaLoaiVe, TenLoaiVe FROM TICKET_TYPE ORDER BY MaLoaiVe'
+    );
+    return rows;
+  }
 }

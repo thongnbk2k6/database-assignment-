@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Film, Search, BarChart3, Clapperboard } from 'lucide-react';
+import { Film, Search, BarChart3, Clapperboard, Tags } from 'lucide-react';
 import { COLORS } from '../Theme.js';
 
 export const Sidebar = () => {
@@ -9,6 +9,7 @@ export const Sidebar = () => {
   const menuItems = [
     { key: '/movies', label: 'Quản lý phim', icon: <Film size={18} /> },
     { key: '/showtimes', label: 'Tìm suất chiếu', icon: <Search size={18} /> },
+    { key: '/price-rules', label: 'Quy tắc giá vé', icon: <Tags size={18} /> },
     { key: '/statistics', label: 'Thống kê lấp đầy', icon: <BarChart3 size={18} /> }
   ];
 
